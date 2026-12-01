@@ -7,7 +7,6 @@
 
 export const FORM_ID = '1FAIpQLSfgCDW52oiYNGF8KptIzyYk9xJM3U6KLeDMLNOd443p0b3zDA';
 export const FORM_ACTION = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
-export const FORM_URL = `https://docs.google.com/forms/d/e/${FORM_ID}/viewform`;
 
 export const INTRO = {
   kicker: 'cuestionario de estilo visual',

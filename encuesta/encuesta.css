@@ -77,7 +77,6 @@ textarea.enc-input { min-height: 8rem; resize: vertical; }
 .enc-error { flex-basis: 100%; }
 @media (hover: none) { .enc-keys { display: none; } }
 
-.enc-alt { text-align: center; }
 .enc .note a { color: var(--accent); }
 
 @media (max-width: 719px) {

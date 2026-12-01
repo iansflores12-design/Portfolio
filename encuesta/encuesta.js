@@ -2,7 +2,7 @@
 // (preguntas.js tiene el id del formulario y el campo de cada pregunta).
 import { decodeText } from '../js/decode.js';
 import { initGlass } from '../js/glass.js';
-import { QUESTIONS, INTRO, OUTRO, FORM_ACTION, FORM_URL, groupOf, pagesFor } from './preguntas.js';
+import { QUESTIONS, INTRO, OUTRO, FORM_ACTION, groupOf, pagesFor } from './preguntas.js';
 
 const $ = (selector) => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -337,7 +337,6 @@ function initThemeToggle() {
   sync();
 }
 
-$('#encFormLink').href = FORM_URL;
 $('#year').textContent = String(new Date().getFullYear());
 initThemeToggle();
 restore();

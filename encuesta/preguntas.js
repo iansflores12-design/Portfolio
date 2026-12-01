@@ -8,6 +8,12 @@
 export const FORM_ID = '1FAIpQLSfgCDW52oiYNGF8KptIzyYk9xJM3U6KLeDMLNOd443p0b3zDA';
 export const FORM_ACTION = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
 
+// Campos del formulario donde llega el análisis de Gemini y la imagen de concepto. Agreguen dos
+// preguntas de "Párrafo" al Google Form y pongan aquí su número (entry.<número>); mientras estén
+// en null, la encuesta funciona igual y solo envía las respuestas.
+export const ENTRY_ANALISIS = null;
+export const ENTRY_CONCEPTO = null;
+
 export const INTRO = {
   kicker: 'cuestionario de estilo visual',
   title: 'Para diseñar la web y la marca de su negocio',
@@ -17,6 +23,26 @@ export const INTRO = {
 export const OUTRO = {
   title: 'Listo, gracias',
   text: 'Ya tengo sus respuestas. Con ellas armo su hoja de diseño: colores, letras y estilo. Les escribo pronto.',
+};
+
+// Lo que dice la mascota entre una sección y la siguiente: [sección que termina, sección que sigue].
+// Cada lista se muestra de a una línea; `mood` es el gesto de la mascota (ver mascota.js).
+export const INTERLUDES = [
+  { from: 'negocio', lines: [['Anotando su negocio…', 'think'], ['Buscando webs para mostrarles…', 'colors']] },
+  { from: 'webs', lines: [['Analizando sus calificaciones…', 'think'], ['Viendo qué estilos les llaman la atención…', 'think'], ['Mezclando colores…', 'colors']] },
+  { from: 'estilo', lines: [['Viendo colores y letras…', 'colors'], ['Armando el perfil de su marca…', 'draw']] },
+  { from: 'tienda', lines: [['Haciendo cuentas…', 'think'], ['Casi listo…', 'draw']] },
+  { from: 'info', lines: [['Haciendo cuentas…', 'think'], ['Casi listo…', 'draw']] },
+];
+export const DEFAULT_INTERLUDE = [['Un momento…', 'think'], ['Siguiente…', 'colors']];
+
+// Lo que dice la mascota mientras Gemini trabaja, al final.
+export const ANALYSIS_LINES = {
+  read: 'Leyendo sus respuestas…',
+  colors: 'Eligiendo colores y letras…',
+  draw: 'Dibujando cómo se vería su web…',
+  draw2: 'Ajustando los detalles…',
+  send: 'Guardando todo…',
 };
 
 const SCALE = { min: 1, max: 5, low: 'Nada', high: 'Me encanta' };
@@ -61,6 +87,15 @@ export const QUESTIONS = [
 
   {
     id: 'colores', entry: 1130701604, type: 'choice', group: 'estilo', page: 0, title: '¿Qué combinación de colores les gusta más?',
+    // Colores reales de cada paleta de la imagen: se mandan a Gemini junto con la respuesta.
+    swatches: [
+      ['#0C132C', '#163268', '#C61E1E', '#22C45E', '#F6F6F2'],
+      ['#1C3B87', '#2363EB', '#F69E0A', '#FEE788', '#FFFBEA'],
+      ['#111111', '#403F46', '#B91C1A', '#E5E5E5', '#FAFAFA'],
+      ['#124E49', '#0E766E', '#F97363', '#FFD6C6', '#F0FEF9'],
+      ['#0B1B3A', '#0FA5E9', '#7CD3FC', '#FCE146', '#EFF9FF'],
+      ['#2D1263', '#7B3AED', '#C3B5FC', '#A3E635', '#FAF6FE'],
+    ],
     image: 'colores', size: [740, 259], alt: 'Seis paletas de color numeradas del 1 al 6.',
     options: ['1 · Azul noche + rojo + verde', '2 · Azul real + amarillo', '3 · Negro + rojo, sobrio', '4 · Verde azulado + coral', '5 · Azul cielo + marino', '6 · Morado + lima, atrevido'],
   },

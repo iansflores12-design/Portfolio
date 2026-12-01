@@ -84,3 +84,82 @@ textarea.enc-input { min-height: 8rem; resize: vertical; }
   .enc-pt { min-height: 3rem; }
   .enc-img { max-height: 36svh; }
 }
+
+/* Boxel, la mascota (mascota.js): pixelart plano en blanco y negro. Cada gesto es un data-mood en el SVG. */
+.mascot { flex: none; width: clamp(8rem, 30vw, 12.5rem); height: auto; overflow: visible; shape-rendering: crispEdges; }
+.px-halo { stroke-width: 0.4; stroke-linejoin: miter; }
+.tone-w .px-fill { fill: #f2f2f2; } .tone-w .px-halo { fill: #000; stroke: #000; }
+.tone-k .px-fill { fill: #161616; } .tone-k .px-halo { fill: #9a9a9a; stroke: #9a9a9a; }
+.tone-g .px-fill { fill: #bcbcbc; } .tone-g .px-halo { fill: #000; stroke: #000; }
+.m-band rect, .m-eyes rect, .m-mouth rect { fill: #111; }
+.m-dots rect { fill: var(--accent); opacity: 0; }
+.m-scr rect { fill: #fff; }
+.m-scr-colors rect:nth-child(1) { fill: var(--m1); } .m-scr-colors rect:nth-child(2) { fill: var(--m2); }
+.m-scr-colors rect:nth-child(3) { fill: var(--m3); } .m-scr-colors rect:nth-child(4) { fill: var(--m4); }
+.m-scr-colors rect:nth-child(5) { fill: var(--m5); }
+
+/* Qué se ve en cada gesto */
+.m-eyes-happy, .m-laptop, .m-scr { display: none; }
+.mascot[data-mood='happy'] .m-eyes-open, .mascot[data-mood='happy'] .m-mouth { display: none; }
+.mascot[data-mood='happy'] .m-eyes-happy { display: inline; }
+.mascot[data-mood='think'] .m-dumb, .mascot[data-mood='colors'] .m-dumb, .mascot[data-mood='draw'] .m-dumb { display: none; }
+.mascot[data-mood='think'] .m-laptop, .mascot[data-mood='colors'] .m-laptop, .mascot[data-mood='draw'] .m-laptop { display: inline; }
+.mascot[data-mood='think'] .m-scr-think, .mascot[data-mood='colors'] .m-scr-colors, .mascot[data-mood='draw'] .m-scr-draw { display: inline; }
+.m-eyes-open, .m-scr rect { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-eyes-open { animation: m-blink 4.2s infinite; }
+  /* Pesas: una sube mientras la otra baja */
+  .mascot[data-mood='idle'] .m-arm-l, .mascot[data-mood='idle'] .m-dumb-l { animation: m-curl 1.6s steps(1) infinite; }
+  .mascot[data-mood='idle'] .m-arm-r, .mascot[data-mood='idle'] .m-dumb-r { animation: m-curl 1.6s steps(1) 0.8s infinite; }
+  .mascot[data-mood='happy'] .m-stage { animation: m-hop 0.8s steps(1) infinite; }
+  .mascot[data-mood='happy'] .m-arm, .mascot[data-mood='happy'] .m-dumb { transform: translateY(-2.5px); }
+  .mascot[data-mood='think'] .m-eyes-open { animation: m-look 1.6s steps(1) infinite; }
+  .mascot[data-mood='think'] .m-dots rect { animation: m-dot 1.2s steps(1) infinite; }
+  .mascot[data-mood='think'] .m-dots rect:nth-child(2) { animation-delay: 0.3s; }
+  .mascot[data-mood='think'] .m-dots rect:nth-child(3) { animation-delay: 0.6s; }
+  .mascot[data-mood='colors'] .m-eyes-open { animation: m-look 1.2s steps(1) infinite; }
+  .mascot[data-mood='colors'] .m-scr-colors rect { animation: m-swatch 1.5s steps(1) infinite; }
+  .mascot[data-mood='colors'] .m-scr-colors rect:nth-child(2) { animation-delay: 0.3s; }
+  .mascot[data-mood='colors'] .m-scr-colors rect:nth-child(3) { animation-delay: 0.6s; }
+  .mascot[data-mood='colors'] .m-scr-colors rect:nth-child(4) { animation-delay: 0.9s; }
+  .mascot[data-mood='colors'] .m-scr-colors rect:nth-child(5) { animation-delay: 1.2s; }
+  .mascot[data-mood='draw'] .m-eyes-open { transform: translateY(1px); }
+  .mascot[data-mood='draw'] .m-arm-l { animation: m-type 0.5s steps(1) infinite; }
+  .mascot[data-mood='draw'] .m-arm-r { animation: m-type 0.5s steps(1) 0.25s infinite; }
+  .mascot[data-mood='draw'] .m-scr-draw rect { animation: m-line 1.8s steps(6) infinite; transform-origin: left center; }
+  .mascot[data-mood='draw'] .m-scr-draw rect:nth-child(2) { animation-delay: 0.3s; }
+  .mascot[data-mood='draw'] .m-scr-draw rect:nth-child(3) { animation-delay: 0.6s; }
+}
+@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes m-look { 0% { transform: translate(1px, -1px); } 50% { transform: translate(-1px, -1px); } }
+@keyframes m-dot { 0%, 100% { opacity: 0; } 25%, 75% { opacity: 1; } }
+@keyframes m-swatch { 0%, 100% { transform: scaleY(0.55); } 20% { transform: scaleY(1); } }
+@keyframes m-curl { 0% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes m-type { 50% { transform: translateY(-0.8px); } }
+@keyframes m-line { from { transform: scaleX(0.1); } to { transform: scaleX(1); } }
+@keyframes m-hop { 50% { transform: translateY(-1px); } }
+
+/* Carga entre secciones y mientras Gemini trabaja */
+.enc-loader { display: grid; justify-items: center; gap: 1.25rem; padding-block: clamp(2rem, 8vw, 4rem); text-align: center; }
+.enc-line { min-height: 1.75rem; font: 700 clamp(1rem, 2.8vw, 1.25rem)/1.4 var(--display); }
+.enc-line::before { content: '> '; color: var(--accent); }
+.enc-loadbar { max-width: 100%; overflow: hidden; color: var(--line-strong); font-size: 0.8125rem; white-space: nowrap; }
+.enc-loadbar::before { content: '['; margin-right: 0.25em; }
+.enc-loadbar::after { content: ']'; margin-left: 0.25em; }
+
+/* Resultado */
+.enc-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.enc-hero > div { flex: 1 1 16rem; min-width: 0; display: grid; gap: 0.75rem; }
+.enc-concept { margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
+.enc-concept img { width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--surface); }
+.enc-block { display: grid; gap: 0.75rem; }
+.enc-block .sub-h { margin: 1rem 0 0; }
+.enc-swatches { display: grid; gap: 0.75rem; }
+.enc-swatches li { display: flex; gap: 0.875rem; align-items: flex-start; }
+.enc-chip { flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); }
+.enc-swatches code { color: var(--accent); font: inherit; font-size: 0.8125rem; }
+.enc-why { display: grid; gap: 0.5rem; }
+.enc-why li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.625rem; }
+.enc-why li::before { content: '-'; color: var(--accent); }
+@media (min-width: 720px) { .enc-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

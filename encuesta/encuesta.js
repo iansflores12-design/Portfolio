@@ -1,13 +1,16 @@
-// La encuesta: una pregunta por pantalla. Las respuestas se envían al Google Form original
-// (preguntas.js tiene el id del formulario y el campo de cada pregunta).
+// La encuesta: una pregunta por pantalla. Entre secciones, la mascota hace una carga corta.
+// Al final, Gemini (vía /api, donde vive la clave) analiza las respuestas y dibuja un concepto;
+// todo se envía al Google Form original (preguntas.js tiene el id y el campo de cada pregunta).
 import { decodeText } from '../js/decode.js';
 import { initGlass } from '../js/glass.js';
-import { QUESTIONS, INTRO, OUTRO, FORM_ACTION, groupOf, pagesFor } from './preguntas.js';
+import { QUESTIONS, INTRO, OUTRO, FORM_ACTION, ENTRY_ANALISIS, ENTRY_CONCEPTO, INTERLUDES, DEFAULT_INTERLUDE, ANALYSIS_LINES, groupOf, pagesFor } from './preguntas.js';
+import { createMascot, setMood } from './mascota.js';
+import { analyze, drawConcept, shrink, describe, toText } from './analisis.js';
 
 const $ = (selector) => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STORE = 'encuesta-estilo-v1';
-const ADVANCE_MS = 260;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, reduced ? Math.min(ms, 250) : ms));
 const imageUrl = (name) => new URL(`../assets/encuesta/${name}.webp`, import.meta.url).href;
 
 function el(tag, props = {}, ...children) {
@@ -24,12 +27,14 @@ function el(tag, props = {}, ...children) {
 
 // ---------- Estado ----------
 let answers = {};
-let current = 'intro'; // 'intro' | id de pregunta | 'outro'
+let current = 'intro'; // 'intro' | id de pregunta | 'loader' | 'outro'
 let direction = 1;
-let sending = false;
+let busy = false; // mientras corre una carga o el envío, no se navega
 let error = '';
-let timer = 0;
 let resumeId = null;
+let loader = null; // { mascot, line, progress } de la carga que se está mostrando
+let loaderStart = DEFAULT_INTERLUDE[0];
+let result = null; // { analysis, picture, sent }
 
 const active = () => QUESTIONS.filter((question) => pagesFor(answers.tipo).includes(question.page));
 const byId = (id) => QUESTIONS.find((question) => question.id === id);
@@ -58,17 +63,40 @@ function isAnswered(question) {
 const canAdvance = (question) => !question.required || isAnswered(question);
 
 // ---------- Navegación ----------
-function go(delta) {
-  clearTimeout(timer);
+const sectionLines = (group) => INTERLUDES.find((item) => item.from === group)?.lines || DEFAULT_INTERLUDE;
+
+async function go(delta) {
+  if (busy) return;
   const list = ['intro', ...active().map((question) => question.id)];
   const index = list.indexOf(current);
-  if (delta > 0 && index === list.length - 1) { submit(); return; }
+  if (delta > 0 && index === list.length - 1) { finish(); return; }
   const next = list[index + delta];
   if (!next) return;
+  error = '';
+  const from = byId(current);
+  const to = byId(next);
+  // Al pasar a otra sección, la mascota hace una carga corta. Hacia atrás no.
+  if (delta > 0 && from && to && from.group !== to.group) { await interlude(next, sectionLines(from.group)); return; }
   direction = delta;
   current = next;
-  error = '';
   save();
+  render();
+}
+
+async function interlude(next, lines) {
+  busy = true;
+  direction = 1;
+  current = next;
+  save();
+  current = 'loader';
+  loaderStart = lines[0];
+  render();
+  for (let index = 0; index < lines.length; index += 1) {
+    setLine(...lines[index], (index + 1) / lines.length);
+    await sleep(820);
+  }
+  current = next;
+  busy = false;
   render();
 }
 
@@ -80,8 +108,8 @@ function start(fromSaved) {
   render();
 }
 
-// ---------- Envío ----------
-function buildBody() {
+// ---------- Envío y análisis ----------
+function buildBody(analysis, concept) {
   const body = new URLSearchParams();
   for (const question of active()) {
     const value = answers[question.id];
@@ -89,30 +117,63 @@ function buildBody() {
     if (question.type === 'multi') value.forEach((item) => body.append(`entry.${question.entry}`, item));
     else body.append(`entry.${question.entry}`, value.trim());
   }
+  if (analysis && ENTRY_ANALISIS) body.set(`entry.${ENTRY_ANALISIS}`, toText(analysis));
+  if (concept && ENTRY_CONCEPTO) body.set(`entry.${ENTRY_CONCEPTO}`, concept);
   body.set('pageHistory', pagesFor(answers.tipo).join(','));
   body.set('fvv', '1');
   return body;
 }
 
-async function submit() {
-  if (sending) return;
-  sending = true;
-  error = '';
-  renderNav();
+// Google Forms no responde con CORS: la petición sale igual y la respuesta es opaca.
+async function sendForm(analysis, concept) {
   try {
-    // Google Forms no responde con CORS: la petición sale igual y la respuesta es opaca.
-    await fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: buildBody() });
-    clearSaved();
-    direction = 1;
-    current = 'outro';
-    render();
+    await fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: buildBody(analysis, concept) });
+    return true;
   } catch {
-    error = 'No se pudo enviar. Revisen la conexión e intenten otra vez.';
-    renderNav();
-  } finally {
-    sending = false;
-    if (current !== 'outro') renderNav();
+    return false;
   }
+}
+
+async function finish() {
+  busy = true;
+  error = '';
+  direction = 1;
+  current = 'loader';
+  loaderStart = [ANALYSIS_LINES.read, 'think'];
+  render();
+
+  let analysis = null;
+  let picture = '';
+  let concept = '';
+  try { analysis = await analyze(describe(active(), answers)); } catch (problem) { console.warn('analizar', problem); }
+  if (analysis) {
+    setLine(ANALYSIS_LINES.colors, 'colors', 0.35);
+    await sleep(1100);
+    setLine(ANALYSIS_LINES.draw, 'draw', 0.6);
+    const slow = setTimeout(() => setLine(ANALYSIS_LINES.draw2, 'draw', 0.78), 10000);
+    try {
+      const image = await drawConcept(analysis.prompt_imagen);
+      picture = `data:${image.mime};base64,${image.data}`;
+      concept = await shrink(image).catch(() => '');
+    } catch (problem) { console.warn('concepto', problem); }
+    clearTimeout(slow);
+  }
+  setLine(ANALYSIS_LINES.send, 'draw', 0.92);
+  const sent = await sendForm(analysis, concept);
+  if (sent) clearSaved();
+  result = { analysis, picture, sent, concept };
+  busy = false;
+  current = 'outro';
+  render();
+}
+
+async function resend() {
+  if (busy) return;
+  busy = true;
+  result.sent = await sendForm(result.analysis, result.concept);
+  if (result.sent) clearSaved();
+  busy = false;
+  render();
 }
 
 // ---------- Vistas ----------
@@ -201,9 +262,6 @@ function pick(question, value, paint, hint) {
   paint();
   save();
   renderNav();
-  // Elegir una opción pasa a la siguiente pregunta; "Atrás" deja cambiarla.
-  clearTimeout(timer);
-  timer = setTimeout(() => go(1), reduced ? 120 : ADVANCE_MS);
 }
 
 function questionView(question) {
@@ -225,7 +283,10 @@ function questionView(question) {
 function introView() {
   const title = titleNode(INTRO.title, 'h1');
   title.id = 'encTitle';
-  const nodes = [el('p', { class: 'enc-kicker' }, INTRO.kicker), title, el('p', { class: 'enc-lead lead' }, INTRO.text)];
+  const nodes = [
+    el('p', { class: 'enc-kicker' }, INTRO.kicker),
+    el('div', { class: 'enc-hero' }, createMascot('idle'), el('div', {}, title, el('p', { class: 'enc-lead lead' }, INTRO.text))),
+  ];
   const actions = el('div', { class: 'actions' });
   if (resumeId) {
     actions.append(
@@ -239,17 +300,77 @@ function introView() {
   return { nodes, title, focus: null, count: '00', ratio: 0 };
 }
 
-function outroView() {
-  const title = titleNode(OUTRO.title, 'h1');
+// Los colores de la paleta que eligieron: la pantalla de la laptop de Boxel los muestra al "ver colores".
+const palette = () => {
+  const question = byId('colores');
+  return question.swatches?.[question.options.indexOf(answers.colores)] || [];
+};
+
+function loaderView() {
+  const mascot = createMascot(loaderStart[1], palette());
+  const line = el('p', { class: 'enc-line', role: 'status' }, loaderStart[0]);
+  const progress = el('p', { class: 'enc-loadbar', 'aria-hidden': 'true' }, ...bar(0.05));
+  loader = { mascot, line, progress };
+  return { nodes: [el('div', { class: 'enc-loader' }, mascot, line, progress)], title: null, focus: null, keep: true };
+}
+
+function setLine(text, mood, ratio) {
+  if (!loader) return;
+  loader.line.textContent = text;
+  if (!reduced) decodeText(loader.line, 420);
+  setMood(loader.mascot, mood);
+  loader.progress.replaceChildren(...bar(ratio));
+}
+
+const section = (heading, ...children) => el('section', { class: 'enc-block' }, el('h3', { class: 'sub-h' }, heading), ...children);
+const pair = (label, value) => (value ? el('div', {}, el('dt', {}, label), el('dd', {}, value)) : null);
+
+function resultView(analysis, picture) {
+  const title = titleNode('Así veo su web', 'h1');
   title.id = 'encTitle';
   const nodes = [
-    el('p', { class: 'enc-kicker' }, 'enviado'),
-    title,
-    el('p', { class: 'enc-lead lead' }, OUTRO.text),
-    el('pre', { class: 'enc-ok', 'aria-hidden': 'true' }, '+--[ ok ]--------------------------+'),
-    el('div', { class: 'actions' }, el('a', { class: 'btn btn-primary', href: '/' }, 'Ver el portfolio')),
+    el('p', { class: 'enc-kicker' }, 'su hoja de diseño'),
+    el('div', { class: 'enc-hero' }, createMascot('happy', palette()), el('div', {}, title, el('p', { class: 'enc-lead lead' }, analysis.resumen))),
   ];
-  return { nodes, title, focus: null, count: 'ok', ratio: 1 };
+  if (picture) {
+    nodes.push(el('figure', { class: 'enc-concept' },
+      el('img', { src: picture, alt: 'Concepto de cómo se vería la página de inicio de su web, generado con IA.' }),
+      el('figcaption', { class: 'note' }, 'Concepto hecho con IA: una idea de por dónde ir, no el diseño final.')));
+  }
+  nodes.push(
+    section('Colores', el('ul', { class: 'enc-swatches' }, ...analysis.paleta.map((color) => el('li', {},
+      el('span', { class: 'enc-chip', style: `background:${color.hex}`, 'aria-hidden': 'true' }),
+      el('div', {}, el('strong', {}, `${color.nombre} `), el('code', {}, color.hex), el('p', { class: 'note' }, color.porque)))))),
+    section('Letras y estilo', el('dl', { class: 'panel kv' },
+      pair('títulos', analysis.tipografia.titulos), pair('texto', analysis.tipografia.texto),
+      pair('se parece a', analysis.estilo.referencia), pair('botones', analysis.estilo.botones), pair('esquinas', analysis.estilo.esquinas),
+      pair('imágenes', analysis.estilo.imagenes), pair('movimiento', analysis.estilo.movimiento), pair('tema', analysis.tema)),
+    el('p', { class: 'note' }, [analysis.tipografia.porque, analysis.estilo.porque].filter(Boolean).join(' '))),
+    section('Por qué', el('ul', { class: 'enc-why' }, ...analysis.por_que.map((item) => el('li', {}, item)))),
+    section('Secciones de la página', el('ul', { class: 'chips' }, ...analysis.estructura.map((item) => el('li', {}, item)))),
+  );
+  return { nodes, title };
+}
+
+function outroView() {
+  const analysis = result?.analysis;
+  const view = analysis ? resultView(analysis, result.picture) : (() => {
+    const title = titleNode(OUTRO.title, 'h1');
+    title.id = 'encTitle';
+    return { nodes: [
+      el('p', { class: 'enc-kicker' }, 'enviado'),
+      el('div', { class: 'enc-hero' }, createMascot('happy', palette()), el('div', {}, title, el('p', { class: 'enc-lead lead' }, OUTRO.text))),
+    ], title };
+  })();
+  const actions = el('div', { class: 'actions' }, el('a', { class: 'btn btn-primary', href: '/' }, 'Ver el portfolio'));
+  if (result && !result.sent) {
+    actions.prepend(el('button', { class: 'btn', type: 'button', onclick: resend, disabled: busy }, 'Reintentar el envío'));
+    view.nodes.push(el('p', { class: 'enc-error note error', role: 'alert' }, 'No se pudieron enviar sus respuestas. Revisen la conexión y reintenten.'));
+  } else {
+    view.nodes.push(el('p', { class: 'note' }, analysis ? 'Ya recibí sus respuestas y esta hoja de diseño.' : 'Ya recibí sus respuestas.'));
+  }
+  view.nodes.push(actions);
+  return { ...view, focus: null, count: 'ok', ratio: 1 };
 }
 
 // ---------- Pintado ----------
@@ -268,10 +389,10 @@ function renderNav() {
   const list = active();
   const last = list.indexOf(question) === list.length - 1;
   const answered = isAnswered(question);
-  const label = sending ? 'Enviando…' : last ? 'Enviar' : answered || question.required ? 'Siguiente' : 'Saltar';
-  const next = el('button', { class: `btn ${answered || last ? 'btn-primary' : ''}`, type: 'button', onclick: () => go(1), disabled: sending || !canAdvance(question) }, label);
+  const label = last ? 'Enviar' : answered || question.required ? 'Siguiente' : 'Saltar';
+  const next = el('button', { class: `btn ${answered || last ? 'btn-primary' : ''}`, type: 'button', onclick: () => go(1), disabled: !canAdvance(question) }, label);
   nav.append(
-    el('button', { class: 'btn', type: 'button', onclick: () => go(-1), disabled: sending }, '← Atrás'),
+    el('button', { class: 'btn', type: 'button', onclick: () => go(-1) }, '← Atrás'),
     el('span', { class: 'enc-keys note', 'aria-hidden': 'true' }, question.type === 'long' ? 'ctrl + enter ↵' : 'enter ↵'),
     next,
   );
@@ -279,23 +400,26 @@ function renderNav() {
 }
 
 function render() {
-  const view = current === 'intro' ? introView() : current === 'outro' ? outroView() : questionView(byId(current));
+  const view = current === 'intro' ? introView() : current === 'outro' ? outroView() : current === 'loader' ? loaderView() : questionView(byId(current));
   const step = el('div', { class: 'enc-step', 'data-dir': direction > 0 ? 'next' : 'back' }, ...view.nodes);
   $('#encStep').replaceChildren(step);
-  $('#encCount').textContent = view.count;
-  $('#encBar').replaceChildren(...bar(view.ratio));
-  const progress = $('#encProgress');
-  progress.setAttribute('aria-valuenow', String(Math.round(view.ratio * 100)));
-  progress.hidden = false;
+  // La carga no cambia el avance: se queda donde estaba.
+  if (!view.keep) {
+    $('#encCount').textContent = view.count;
+    $('#encBar').replaceChildren(...bar(view.ratio));
+    $('#encProgress').setAttribute('aria-valuenow', String(Math.round(view.ratio * 100)));
+  }
   renderNav();
-  if (!reduced) decodeText(view.title, 520);
-  (view.focus || view.title).focus({ preventScroll: true });
+  if (view.title) {
+    if (!reduced) decodeText(view.title, 520);
+    (view.focus || view.title).focus({ preventScroll: true });
+  }
   scrollTo({ top: 0, behavior: 'auto' });
 }
 
 // ---------- Teclado ----------
 addEventListener('keydown', (event) => {
-  if (event.altKey || sending) return;
+  if (event.altKey || busy) return;
   const question = byId(current);
   const typing = event.target.matches('input, textarea');
   if (typing) {
@@ -305,7 +429,7 @@ addEventListener('keydown', (event) => {
   }
   if (event.ctrlKey || event.metaKey) return;
   if (current === 'intro') return;
-  if (current === 'outro') return;
+  if (current === 'outro' || current === 'loader') return;
   if (/^\d$/.test(event.key) && question.options) {
     const index = event.key === '0' ? 9 : Number(event.key) - 1;
     $(`#encStep [data-index="${index}"]`)?.click();

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuestionario de estilo visual — Ian F</title>
+  <meta name="description" content="Cuestionario de 5 minutos para diseñar la web y la marca de tu negocio: colores, letras y estilo.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/encuesta/encuesta.css">
+  <script>
+    // Antes del primer pintado, para que el modo guardado no parpadee.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var light = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.theme = saved || (light ? 'light' : 'dark');
+    })();
+  </script>
+  <script type="module" src="/encuesta/encuesta.js"></script>
+  <link rel="modulepreload" href="/encuesta/preguntas.js">
+  <link rel="modulepreload" href="/js/decode.js">
+  <link rel="modulepreload" href="/js/glass.js">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/">IAN F<span class="accent">/</span></a>
+      <span class="enc-top-title" aria-hidden="true">encuesta</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <span class="theme-glyph" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="enc wrap">
+    <div class="enc-progress" id="encProgress" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="enc-count" id="encCount">00</span>
+      <span class="enc-bar" id="encBar" aria-hidden="true"></span>
+    </div>
+
+    <section class="panel enc-stage" aria-label="Pregunta">
+      <div id="encStep"></div>
+      <div class="enc-nav" id="encNav" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <canvas class="glass glass-foot" data-scene="wave" aria-hidden="true"></canvas>
+    <pre aria-hidden="true">+--[ eof ]--------------------------------+</pre>
+    <p>© <span id="year"></span> Ian F · <span>hecho a mano · sin frameworks</span></p>
+  </footer>
+</body>
+</html>

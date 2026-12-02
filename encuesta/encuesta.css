@@ -1,0 +1,86 @@
+/* La encuesta usa css/styles.css (colores, fuentes, botones, panel). Aquí solo lo propio. */
+
+.enc-top-title { flex: 1; color: var(--muted); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.enc-top-title::before { content: '// '; color: var(--accent); }
+
+.enc { display: grid; gap: 1rem; padding-block: clamp(1rem, 4vw, 2.5rem) 1rem; min-height: calc(100svh - 3.5rem - 12rem); align-content: start; }
+
+/* Avance: número y barra en ASCII */
+.enc-progress { display: flex; align-items: baseline; gap: 0.875rem; font-size: 0.8125rem; }
+.enc-progress[hidden] { display: none; }
+.enc-count { flex: none; color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
+.enc-bar { min-width: 0; overflow: hidden; color: var(--line-strong); white-space: nowrap; }
+.enc-bar::before { content: '['; margin-right: 0.25em; }
+.enc-bar::after { content: ']'; margin-left: 0.25em; }
+.enc-fill { color: var(--accent); }
+
+.enc-stage { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 4vw, 2.25rem); border-color: var(--line-strong); }
+
+.enc-step { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .enc-step { animation: enc-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .enc-step[data-dir='back'] { animation-name: enc-in-back; }
+}
+@keyframes enc-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes enc-in-back { from { opacity: 0; transform: translateX(-28px); } }
+
+.enc-kicker { color: var(--accent); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+.enc-kicker::before { content: '> '; }
+.enc-title { font: 700 clamp(1.25rem, 3.6vw, 1.875rem)/1.25 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.enc-title:focus { outline: none; }
+.enc-lead { color: var(--fg); }
+.enc-meta { margin-top: 0.25rem; }
+.enc-hint { margin-top: -0.5rem; }
+.enc-ok { overflow: hidden; margin: 0.5rem 0; color: var(--line-strong); font: inherit; }
+.enc-step .actions { margin-top: 0.5rem; }
+
+/* Imagen de ejemplo */
+.enc-img { width: auto; max-width: 100%; height: auto; max-height: min(36svh, 22rem); border: 1px solid var(--line-strong); background: var(--surface); }
+
+/* Texto */
+.enc-input {
+  width: 100%; padding: 0.75rem 0.875rem; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0;
+  font-size: 1rem; line-height: 1.5; transition: border-color var(--ease), box-shadow var(--ease);
+}
+textarea.enc-input { min-height: 8rem; resize: vertical; }
+.enc-input::placeholder { color: var(--muted); }
+.enc-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+/* Opciones */
+.enc-options { display: grid; gap: 0.5rem; }
+.enc-opt {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0.75rem; width: 100%;
+  min-height: 2.75rem; padding: 0.625rem 0.875rem; border: 1px solid var(--line-strong); border-radius: 0; background: var(--bg);
+  font-size: 0.9375rem; text-align: left; cursor: pointer;
+  transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease), color var(--ease);
+}
+.enc-key { color: var(--accent); font-weight: 700; white-space: pre; }
+.enc-opt:hover { border-color: var(--accent); box-shadow: 0 0 14px -3px var(--accent); }
+.enc-opt[aria-checked='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.enc-opt[aria-checked='true'] .enc-key { color: var(--on-accent); }
+.enc-limit { margin-top: -0.25rem; }
+.enc-limit.error, .enc-error { color: var(--accent); }
+@media (min-width: 720px) { .enc-options.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Calificación del 1 al 5 */
+.enc-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.enc-pt { display: grid; grid-template-columns: 1fr; place-items: center; min-height: 3.5rem; padding: 0.5rem; font: 700 1.25rem var(--display); text-align: center; }
+.enc-ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: -0.25rem; }
+
+/* Atrás / siguiente */
+.enc-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.enc-nav[hidden] { display: none; }
+.enc-nav .btn[disabled] { opacity: 0.4; cursor: not-allowed; box-shadow: none; border-color: var(--line-strong); color: inherit; }
+.enc-nav .btn-primary[disabled] { color: var(--on-accent); }
+.enc-keys { flex: 1; text-align: center; }
+.enc-nav .btn:last-of-type { margin-left: auto; }
+.enc-error { flex-basis: 100%; }
+@media (hover: none) { .enc-keys { display: none; } }
+
+.enc .note a { color: var(--accent); }
+
+@media (max-width: 719px) {
+  .enc-nav .btn { flex: 1; }
+  .enc-pt { min-height: 3rem; }
+  .enc-img { max-height: 36svh; }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title data-en="Owner panel · Dos Aguas">Panel del dueño · Dos Aguas</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101b24">
+  <link rel="icon" href="/demos/contratistas/img/marca.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="/demos/contratistas/css/sitio.css">
+  <link rel="stylesheet" href="/demos/contratistas/css/admin.css">
+  <link rel="stylesheet" href="/demos/contratistas/css/obra.css">
+  <script src="/demos/contratistas/js/boot.js"></script>
+  <script defer src="/demos/contratistas/js/datos.js"></script>
+  <script defer src="/demos/contratistas/js/toasts.js"></script>
+  <script defer src="/demos/contratistas/js/sitio.js"></script>
+  <script defer src="/demos/contratistas/js/admin.js"></script>
+</head>
+<body class="panel sin-barra" data-sin-marco>
+  <a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+  <div class="aviso"><span data-en="Fictional demo by Tree, not a real business.">Demo ficticia de Tree, no es un negocio real.</span> <a href="/agencia/" data-en="Visit the agency">Ver la agencia</a></div>
+
+  <header class="p-tope">
+    <a class="p-marca" href="/demos/contratistas/admin/">
+      <img src="/demos/contratistas/img/marca.svg" width="32" height="32" alt="">
+      <span data-en="Dos Aguas · Panel">Dos Aguas · Panel</span>
+    </a>
+    <div class="p-vistas" role="group" aria-label="Vista" data-en-aria-label="View">
+      <button type="button" data-vista="solicitudes" aria-pressed="true" data-en="Requests">Solicitudes</button>
+      <button type="button" data-vista="visitas" aria-pressed="false" data-en="Visits">Visitas</button>
+    </div>
+    <div class="p-derecha">
+      <a href="/demos/contratistas/" data-en="View website">Ver el sitio</a>
+      <button type="button" id="restablecer" data-en="Reset demo">Restablecer demo</button>
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="es" aria-label="Español">ES</button>
+        <button type="button" data-idioma="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="p-cuerpo">
+    <div class="p-intro">
+      <div>
+        <h1 id="p-titulo">Solicitudes de estimado</h1>
+        <p data-en="What arrives from the website, saved in this browser. The first ones are made-up examples.">Lo que llega desde la web, guardado en este navegador. Las primeras son ejemplos inventados.</p>
+      </div>
+      <p class="p-fecha" id="hoy-fecha"></p>
+    </div>
+
+    <ul class="p-cifras" id="cifras"></ul>
+
+    <section id="v-solicitudes" aria-labelledby="p-titulo">
+      <div class="p-barra">
+        <div class="p-buscar">
+          <label class="sr" for="buscar" data-en="Search requests">Buscar solicitudes</label>
+          <input type="search" id="buscar" placeholder="Buscar nombre, código o ZIP" data-en-placeholder="Search name, code or ZIP">
+        </div>
+        <div>
+          <label class="sr" for="f-estado" data-en="Filter by status">Filtrar por estado</label>
+          <select id="f-estado"></select>
+        </div>
+        <button type="button" class="btn btn--linea btn--s" id="csv" data-en="Export CSV">Exportar CSV</button>
+      </div>
+      <div class="p-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-en="Customer">Cliente</th>
+              <th scope="col" data-en="Job">Trabajo</th>
+              <th scope="col" data-en="Area">Zona</th>
+              <th scope="col" data-en="Urgency">Urgencia</th>
+              <th scope="col" data-en="Status">Estado</th>
+              <th scope="col" data-en="Received">Recibida</th>
+            </tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <p class="vacio-msg" id="sin-filas" hidden></p>
+    </section>
+
+    <section id="v-visitas" hidden>
+      <div id="agenda"></div>
+    </section>
+  </main>
+
+  <dialog id="ficha" class="cajon" aria-labelledby="ficha-titulo"></dialog>
+</body>
+</html>

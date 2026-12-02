@@ -1,0 +1,44 @@
+1:"$Sreact.fragment"
+2:"/demos/dental/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/demos/dental/_next/static/chunks/0s7u0oswkfbz-.js"
+c:"/demos/dental/_next/static/chunks/1ngmgmtv686a1.js"
+d:I[5815,["$2","$b","$c"],"LangBand"]
+e:I[8081,["$2","$b","$c"],"Notifier"]
+11:"/demos/dental/_next/static/chunks/0h1b0g9p0jmf0.js"
+12:I[12805,["$2","$b","$c","$11"],"RevealInit"]
+13:I[12805,["$2","$b","$c","$11"],"Header"]
+14:I[12805,["$2","$b","$c","$11"],"Footer"]
+19:I[22016,["$2","$b","$c","$11"],""]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:"$Sreact.suspense"
+21:I[27201,["$2"],"IconMark"]
+:HL["/demos/dental/_next/static/chunks/1eo6y6l5rwy8s.css","style"]
+:HL["/demos/dental/_next/static/chunks/3zl205fxto8ly.css","style"]
+6:X
+9:X
+9:C
+18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"page-head","children":[["$","h1",null,{"children":"La clínica"}],["$","div",null,{"className":"line-p","aria-hidden":"true"}],["$","p",null,{"children":"Consultorio en el Bayou Park Medical Center, Houston. Atención por cita todos los días y emergencias las 24 horas."}]]}],["$","div",null,{"className":"gallery","children":[["$","img",null,{"src":"/demos/dental/img/sillon.jpg","alt":"Consultorio con sillón dental","loading":"lazy"}],["$","img",null,{"src":"/demos/dental/img/recepcion.jpg","alt":"Sala de espera de la clínica","loading":"lazy"}],["$","img",null,{"src":"/demos/dental/img/pasillo.jpg","alt":"Consultorio con sillón y ventana","loading":"lazy"}],["$","img",null,{"src":"/demos/dental/img/doctor.jpg","alt":"Dentista conversando con una paciente","loading":"lazy"}]]}],["$","div",null,{"className":"two","style":{"paddingBottom":96},"children":[["$","div",null,{"children":[["$","h2",null,{"children":"Odontología estética y planes de pago"}],["$","p",null,{"children":"La clínica cuenta con odontología estética y trabaja diseño de sonrisa y carillas. Si prefieres pagar en cuotas, hay planes de pago."}],["$","p",null,{"children":"Lumara Dental es una clínica ficticia creada por Tree para esta demo: no hay reseñas ni cifras reales."}],["$","div",null,{"className":"row","children":[["$","$L19",null,{"className":"btn main","href":"/demos/dental/agendar/","children":"Agendar cita"}],["$","$L19",null,{"className":"btn line","href":"/demos/dental/servicios/","children":"Ver servicios"}]]}]]}],["$","div",null,{"className":"pic","children":["$","img",null,{"src":"/demos/dental/img/carillas.jpg","alt":"Acercamiento de dientes blancos","loading":"lazy"}]}]]}]]}],null,"$L1a"]}],"p":"$@1b","v":null,"s":"$6"}}]]
+16:[["children",{"s":"clinica","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@17","v":"$9","s":"$6"},"c":"$Q18"}]]
+10:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/demos/dental/_next/static/chunks/0h1b0g9p0jmf0.js","async":true}]],["$","div",null,{"className":"cod","children":[["$","$L12",null,{}],["$","$L13",null,{}],["$","main",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}],["$","$L14",null,{}]]}]]}],"p":"$@15","v":null,"s":"$6"},"c":"$Q16"}]]
+a:[["children",{"s":"dental","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/dental/_next/static/chunks/1eo6y6l5rwy8s.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/demos/dental/_next/static/chunks/3zl205fxto8ly.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/dental/_next/static/chunks/0s7u0oswkfbz-.js","async":true}],["$","script","script-1",{"src":"/demos/dental/_next/static/chunks/1ngmgmtv686a1.js","async":true}]],["$","div",null,{"className":"TrMTeq_variable -OQLla_variable","children":[["$","$Ld",null,{}],["$","$Le",null,{"accent":"#1D7B89"}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}]]}],"p":"$@f","v":null,"s":"$6"},"c":"$Q10"}]]
+7:[["children",{"s":"demos","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/demos/dental/_next/static/chunks/1ua2kfq9s-me6.js","async":true}]],["$","html",null,{"lang":"es","suppressHydrationWarning":true,"children":["$","body",null,{"style":{"margin":0},"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"La clínica · Lumara Dental"}],["$","meta","1",{"name":"description","content":"Consultorio en Houston, TX. Odontología estética y planes de pago en cuotas."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/demos/dental/logo/mark.svg"}],["$","$L21","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$6"}},"a":"$@23","u":"$@24","b":"5H1UzwjlOTBRmeld5xeMo"}
+25:I[97367,["$2"],"OutletBoundary"]
+1a:["$","$L25",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+6:300
+26:null
+24:true
+6:C
+23:0
+17:"$undefined"
+15:"$undefined"
+f:"$undefined"
+8:"$undefined"
+5:"$undefined"
+22:"$undefined"
+1b:"$undefined"

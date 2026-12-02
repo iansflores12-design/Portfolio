@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-en="Reserve a table · Fogón 504 (fictional demo)">Reservar mesa · Fogón 504 (demo ficticia)</title>
+  <meta name="description" content="Reserve una mesa en el salón o el patio. Demo ficticia de Tree." data-en-content="Reserve a table inside or on the patio. Fictional demo by Tree.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="/demos/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Parisienne&display=swap">
+  <link rel="preload" as="image" href="/demos/restaurante/img/mesa-madera.jpg">
+  <link rel="stylesheet" href="/demos/restaurante/css/site.css">
+  <link rel="stylesheet" href="/demos/restaurante/css/toast.css">
+</head>
+<body data-page="reservar/">
+  <a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+  <header id="site-header"></header>
+
+  <main id="contenido">
+    <div id="armar">
+      <div class="banner">
+        <div class="banner-photo" data-photo="mesa" data-eager data-decorative><img src="/demos/restaurante/img/mesa-madera.jpg" alt="" fetchpriority="high"></div>
+        <div class="wrap page-head">
+          <h1 data-en="Reserve a table">Reservar mesa</h1>
+          <p data-en="Pick the day, time and how many are coming. We confirm by WhatsApp.">Elija día, hora y cuántos vienen. Le confirmamos por WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="wrap layout-aside" style="padding-top:56px">
+        <form class="form" id="reserva" novalidate>
+          <fieldset>
+            <legend data-en="How many people">Cuántas personas</legend>
+            <div class="chips" id="personas"></div>
+            <p class="hint" style="margin-top:8px"><span data-en="More than 12?">¿Más de 12?</span> <a href="/demos/restaurante/catering/#cotizar" data-en="Ask for a group quote">Pida cotización para grupos</a></p>
+          </fieldset>
+          <fieldset id="dias-campo">
+            <legend data-en="Day">Día</legend>
+            <div class="chips" id="dias"></div>
+            <div class="field" style="margin-top:12px;max-width:240px">
+              <label for="fecha" data-en="Or another date">U otra fecha</label>
+              <input class="input" type="date" id="fecha" aria-describedby="e-fecha">
+              <span class="error" id="e-fecha"></span>
+            </div>
+          </fieldset>
+          <fieldset id="hora" aria-describedby="e-hora">
+            <legend data-en="Time">Hora</legend>
+            <div class="chips time-grid" id="horas"></div>
+            <span class="error" id="e-hora"></span>
+          </fieldset>
+          <fieldset>
+            <legend data-en="Where would you like to sit">Dónde prefiere sentarse</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="area" value="salon" checked><span data-en="Dining room">Salón</span></label>
+              <label class="chip"><input type="radio" name="area" value="patio"><span data-en="Covered patio">Patio techado</span></label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre" data-en="Name">Nombre</label>
+              <input class="input" id="nombre" name="name" autocomplete="name" aria-describedby="e-nombre">
+              <span class="error" id="e-nombre"></span>
+            </div>
+            <div class="field">
+              <label for="telefono" data-en="Phone">Teléfono</label>
+              <input class="input" id="telefono" name="phone" type="tel" autocomplete="tel" placeholder="(214) 555-0123" aria-describedby="e-telefono">
+              <span class="error" id="e-telefono"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ocasion" data-en="Occasion">Ocasión</label>
+            <select class="input" id="ocasion" name="occasion">
+              <option value="" data-en="Just a meal">Solo comer</option>
+              <option value="cumple" data-en="Birthday">Cumpleaños</option>
+              <option value="aniversario" data-en="Anniversary">Aniversario</option>
+              <option value="reunion" data-en="Gathering">Reunión</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nota" data-en="Anything we should know">Algo que debamos saber</label>
+            <textarea class="input" id="nota" name="note" maxlength="240" placeholder="Silla para bebé, silla de ruedas, alergias" data-en-placeholder="High chair, wheelchair, allergies"></textarea>
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit" data-en="Request this table">Pedir esta mesa</button>
+          </div>
+        </form>
+
+        <aside class="aside-sticky">
+          <figure class="aside-photo" data-photo="salon"></figure>
+          <ul class="aside-list">
+            <li><strong data-en="We hold the table 15 minutes">Guardamos la mesa 15 minutos</strong><span data-en="If you are running late, message us and we do what we can.">Si va tarde, escríbanos y vemos cómo acomodarlo.</span></li>
+            <li><strong data-en="Weekend soup">Sopas del fin de semana</strong><span data-en="If you come for conch soup, write it in the note and we set some aside.">Si viene por la sopa de caracol, póngalo en la nota y le apartamos.</span></li>
+            <li><strong data-en="Birthdays">Cumpleaños</strong><span data-en="You can bring your own cake. We serve it at no charge.">Puede traer su pastel. Lo servimos sin cobrar.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <div class="wrap" id="listo" hidden></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/demos/restaurante/js/data.js"></script>
+  <script src="/demos/restaurante/js/core.js"></script>
+  <script src="/demos/restaurante/js/toast.js"></script>
+  <script src="/demos/restaurante/js/shell.js"></script>
+  <script src="/demos/restaurante/js/forms.js"></script>
+  <script src="/demos/restaurante/js/reserve.js"></script>
+</body>
+</html>

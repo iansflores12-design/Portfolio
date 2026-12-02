@@ -80,6 +80,13 @@ export function initOrb(root) {
     }
   }
 
+  document.addEventListener('site:lang', () => {
+    panel.setAttribute('aria-label', t('orb_title'));
+    root.querySelector('.orb-head').textContent = `● ${t('orb_title')}`;
+    rows.forEach((row) => { cell[row].previousElementSibling.textContent = t(`orb_${row}`); });
+    button.setAttribute('aria-label', t(panel.hidden ? 'orb_open' : 'orb_close'));
+    if (!panel.hidden) refresh();
+  });
   button.addEventListener('click', () => setOpen(panel.hidden));
   addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) {

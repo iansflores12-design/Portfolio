@@ -31,7 +31,7 @@ export const recs = [
     title: 'Libros',
     items: [
       { title: 'Supremacía cuántica', by: 'Michio Kaku', cover: 'https://covers.openlibrary.org/b/id/14248071-M.jpg', note: 'Hacia dónde van la computación cuántica y la inteligencia artificial.' },
-      { title: 'Just for Fun', by: 'Linus Torvalds y David Diamond', note: 'La historia de Linux contada por el propio Linus.', cover: 'assets/just-for-fun.jpg' },
+      { title: 'Just for Fun', by: 'Linus Torvalds y David Diamond', note: 'La historia de Linux contada por el propio Linus.', cover: '/assets/just-for-fun.jpg' },
       { title: 'Steve Jobs', by: 'Walter Isaacson', note: 'La biografía autorizada del fundador de Apple.' },
     ],
   },

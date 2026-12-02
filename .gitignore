@@ -1,0 +1,8 @@
+privado/
+.vercel
+.env*
+.claude/
+brag-output/
+agencia/imagenes/
+agencia/*.md
+.DS_Store

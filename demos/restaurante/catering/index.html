@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-en="Groups and catering · Fogón 504 (fictional demo)">Grupos y catering · Fogón 504 (demo ficticia)</title>
+  <meta name="description" content="Paquetes por persona, bandejas y patio privado para su evento. Demo ficticia de Tree." data-en-content="Per-person packages, trays and a private patio for your event. Fictional demo by Tree.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="/demos/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Parisienne&display=swap">
+  <link rel="preload" as="image" href="/demos/restaurante/img/mesa-compartida.jpg">
+  <link rel="stylesheet" href="/demos/restaurante/css/site.css">
+  <link rel="stylesheet" href="/demos/restaurante/css/toast.css">
+</head>
+<body data-page="catering/">
+  <a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+  <header id="site-header"></header>
+
+  <main id="contenido">
+    <div id="armar">
+      <div class="banner">
+        <div class="banner-photo" data-photo="compartida" data-eager data-decorative><img src="/demos/restaurante/img/mesa-compartida.jpg" alt="" fetchpriority="high"></div>
+        <div class="wrap page-head">
+          <h1 data-en="Groups and catering">Grupos y catering</h1>
+          <p data-en="Food for 15 or for 150: here on the patio, picked up in trays or served at your place.">Comida para 15 o para 150: aquí en el patio, en bandejas para recoger o servida donde usted esté.</p>
+          <div class="actions" style="margin-top:24px"><a class="btn btn-light" href="#cotizar" data-en="Ask for a quote">Pedir cotización</a></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 data-en="Per-person packages">Paquetes por persona</h2>
+              <p data-en="Prices before tax. Plates, napkins and serving utensils included.">Precios sin impuesto. Incluyen platos, servilletas y utensilios para servir.</p>
+            </div>
+          </div>
+          <div class="packs" id="paquetes"></div>
+        </div>
+      </section>
+
+      <section class="split dark">
+        <div class="split-photo" data-photo="reunion" data-reveal></div>
+        <div class="split-text" data-reveal>
+          <h2 data-en="The patio, just for you">El patio, solo para ustedes</h2>
+          <p data-en="Covered, with fans in summer and heaters in winter. Space for a cake table, music and a screen for photos.">Techado, con abanicos en verano y calentadores en invierno. Hay lugar para la mesa del pastel, música y una pantalla para las fotos.</p>
+          <ul class="points">
+            <li><h3 data-en="Up to 40 seated">Hasta 40 sentados</h3><p data-en="The whole restaurant holds 80, on Mondays and Tuesdays only.">El local completo recibe 80, solo lunes y martes.</p></li>
+            <li><h3 data-en="Three hours">Tres horas</h3><p data-en="No room fee with a package for 25 or more. Under that, $150.">Sin cobro de salón con paquete para 25 o más. Con menos, $150.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 data-en="Trays to pick up">Bandejas para recoger</h2>
+              <p data-en="For the office or the house. Order two days ahead.">Para la oficina o la casa. Se piden con dos días de anticipación.</p>
+            </div>
+          </div>
+          <table class="trays">
+            <thead><tr><th scope="col" data-en="Tray">Bandeja</th><th scope="col" data-en="Serves">Alcanza para</th><th scope="col" data-en="Price">Precio</th></tr></thead>
+            <tbody id="bandejas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section tone" id="cotizar" style="scroll-margin-top:72px">
+        <div class="wrap layout-aside" style="padding-bottom:0">
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 data-en="Ask for a quote">Pida su cotización</h2>
+                <p data-en="Tell us the date and how many. We answer with the final price and what we need from you.">Díganos la fecha y cuántos son. Le contestamos con el precio final y lo que necesitamos de su parte.</p>
+              </div>
+            </div>
+            <form class="form" id="evento" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="fecha" data-en="Event date">Fecha del evento</label>
+                  <input class="input" type="date" id="fecha" name="date" aria-describedby="e-fecha">
+                  <span class="error" id="e-fecha"></span>
+                </div>
+                <div class="field">
+                  <label for="invitados" data-en="Guests">Invitados</label>
+                  <input class="input" type="number" id="invitados" name="guests" min="15" max="150" value="25" inputmode="numeric" aria-describedby="e-invitados">
+                  <span class="error" id="e-invitados"></span>
+                </div>
+              </div>
+              <fieldset>
+                <legend data-en="Package">Paquete</legend>
+                <div class="chips" id="elegir"></div>
+              </fieldset>
+              <fieldset>
+                <legend data-en="Where">Dónde</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="place" value="local" checked><span data-en="On our patio">En nuestro patio</span></label>
+                  <label class="chip"><input type="radio" name="place" value="recoger"><span data-en="I pick it up">Yo lo recojo</span></label>
+                  <label class="chip"><input type="radio" name="place" value="domicilio"><span data-en="Deliver to my event">Llévenlo a mi evento</span></label>
+                </div>
+              </fieldset>
+              <div class="estimate" aria-live="polite">
+                <div><span data-en="Estimate before tax">Estimado sin impuesto</span><p class="hint" id="detalle"></p></div>
+                <strong id="total"></strong>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="nombre" data-en="Name">Nombre</label>
+                  <input class="input" id="nombre" name="name" autocomplete="name" aria-describedby="e-nombre">
+                  <span class="error" id="e-nombre"></span>
+                </div>
+                <div class="field">
+                  <label for="telefono" data-en="Phone">Teléfono</label>
+                  <input class="input" id="telefono" name="phone" type="tel" autocomplete="tel" placeholder="(214) 555-0123" aria-describedby="e-telefono">
+                  <span class="error" id="e-telefono"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="nota" data-en="Tell us about the event">Cuéntenos del evento</label>
+                <textarea class="input" id="nota" name="note" maxlength="300" placeholder="Bautizo, a mediodía, dos personas sin carne" data-en-placeholder="Baptism, at noon, two guests do not eat meat"></textarea>
+              </div>
+              <div><button class="btn btn-primary" type="submit" data-en="Request quote">Pedir cotización</button></div>
+            </form>
+          </div>
+          <aside class="aside-sticky">
+            <figure class="aside-photo" data-photo="nacatamal"></figure>
+            <ul class="aside-list">
+              <li><strong data-en="Book one week ahead">Aparte con una semana</strong><span data-en="For December and May, three weeks is safer.">Para diciembre y mayo, mejor tres semanas.</span></li>
+              <li><strong data-en="30% to hold the date">30 % para apartar la fecha</strong><span data-en="The rest on the day of the event.">El resto el día del evento.</span></li>
+              <li><strong data-en="Delivery within 20 miles">Entrega hasta 20 millas</strong><span data-en="Flat $45. Farther than that, ask us.">Cargo fijo de $45. Más lejos, consúltenos.</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="listo" hidden></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/demos/restaurante/js/data.js"></script>
+  <script src="/demos/restaurante/js/core.js"></script>
+  <script src="/demos/restaurante/js/toast.js"></script>
+  <script src="/demos/restaurante/js/shell.js"></script>
+  <script src="/demos/restaurante/js/forms.js"></script>
+  <script src="/demos/restaurante/js/catering.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="About, Tree and devlog — Ian F">Sobre mí, Tree y bitácora — Ian F</title>
+  <meta name="description" content="Ian F: desarrollador autodidacta en Honduras. La visión de Tree, setup, stack, recomendaciones y devlog.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sobre mí, Tree y bitácora — Ian F">
+  <meta property="og:description" content="Ian F: desarrollador autodidacta en Honduras. La visión de Tree, setup, stack, recomendaciones y devlog.">
+  <meta property="og:url" content="https://ianf.tech/sobre-mi/">
+  <meta property="og:image" content="https://ianf.tech/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/boot.js"></script>
+  <script type="module" src="/js/pages/about.js"></script>
+</head>
+<body data-chapter="sobre-mi">
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+  <canvas class="flowers" id="flowers" aria-hidden="true"></canvas>
+  <main id="main">
+    <section class="section wrap" id="sobre-mi">
+      <h1 class="page-title" data-en="About me">Sobre mí</h1>
+      <div class="prose">
+        <p data-en="I am Ian F, a student in Honduras. I taught myself by breaking things: full web apps, microcontrollers, soldering, creative coding and AI models running on my own machine.">Soy Ian F, estudiante en Honduras. Aprendí por mi cuenta, rompiendo cosas: apps web completas, microcontroladores, soldadura, creative coding y modelos de IA corriendo en mi propia máquina.</p>
+        <p data-en="Tree starts as my web agency and aims to become an ecosystem where hardware, software and AI are designed together.">Tree empieza como mi agencia web y apunta a un ecosistema donde hardware, software e IA se piensan juntos.</p>
+      </div>
+      <ul class="cards" id="projects"></ul>
+    </section>
+    <div class="flower-sep" data-flower="lily" data-side="right" aria-hidden="true"></div>
+    <section class="section wrap" id="setup"><div class="sec-head"><span class="sec-num" aria-hidden="true">·</span><h2 data-en="Setup and hardware">Setup y hardware</h2><span class="ascii-rule" aria-hidden="true"></span></div><div class="setup-grid" id="setupGrid"></div></section>
+    <section class="section wrap" id="stack"><div class="sec-head"><span class="sec-num" aria-hidden="true">·</span><h2 data-en="Stack">Stack</h2><span class="ascii-rule" aria-hidden="true"></span></div><ul class="chips" id="stackChips"></ul></section>
+    <div class="flower-sep" data-flower="arduino" data-side="left" aria-hidden="true"></div>
+    <section class="section wrap" id="recomiendo"><div class="sec-head"><span class="sec-num" aria-hidden="true">·</span><h2 data-en="I recommend">Recomiendo</h2><span class="ascii-rule" aria-hidden="true"></span></div><div class="recs" id="recs"></div><canvas class="glass glass-art" data-scene="flower" aria-hidden="true"></canvas></section>
+    <div class="flower-sep" data-flower="gun" data-side="right" aria-hidden="true"></div>
+    <section class="section wrap" id="blog"><div class="sec-head"><span class="sec-num" aria-hidden="true">·</span><h2 data-en="Devlog">Bitácora</h2><span class="ascii-rule" aria-hidden="true"></span></div><p class="note" data-en="Posts are written in Spanish.">Las entradas están escritas en español.</p><div class="terminal"><div class="terminal-bar" aria-hidden="true"><span>~/devlog</span><span>tail -f bitacora.log</span></div><div id="posts"></div></div></section>
+    <section class="section wrap" id="contacto"><div class="sec-head"><span class="sec-num" aria-hidden="true">·</span><h2 data-en="Contact">Contacto</h2><span class="ascii-rule" aria-hidden="true"></span></div><ul class="contact-list" id="contactList"></ul></section>
+  </main>
+  <div class="orb" id="orb"></div>
+</body>
+</html>

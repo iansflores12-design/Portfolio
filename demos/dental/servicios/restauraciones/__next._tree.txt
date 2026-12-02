@@ -1,0 +1,11 @@
+:HL["/demos/dental/_next/static/chunks/1eo6y6l5rwy8s.css","style"]
+:HL["/demos/dental/_next/static/chunks/3zl205fxto8ly.css","style"]
+:HL["/demos/dental/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/dental/_next/static/media/d90dd95b053d9495-s.p.3r2y_bth_sjsm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+6:[["children",{"s":"__PAGE__","h":160}]]
+5:[["children",{"s":{"n":"slug","t":"d","k":"restauraciones","s":[]},"h":65632,"c":"$Q6"}]]
+4:[["children",{"s":"servicios","h":131168,"c":"$Q5"}]]
+3:[["children",{"s":"(site)","h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"dental","h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"demos","h":131168,"c":"$Q2"}]]
+0:{"b":"5H1UzwjlOTBRmeld5xeMo","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

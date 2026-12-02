@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-en="Menu · Fogón 504 (fictional demo)">Menú · Fogón 504 (demo ficticia)</title>
+  <meta name="description" content="Carta de Fogón 504, restaurante ficticio: baleadas, desayunos, platos fuertes, mariscos, sopas, postres y bebidas." data-en-content="Menu of Fogón 504, a fictional restaurant: baleadas, breakfast, main plates, seafood, soups, desserts and drinks.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="/demos/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Parisienne&display=swap">
+  <link rel="stylesheet" href="/demos/restaurante/css/site.css">
+  <link rel="stylesheet" href="/demos/restaurante/css/toast.css">
+</head>
+<body data-page="menu/">
+  <a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+  <header id="site-header"></header>
+
+  <main id="contenido">
+    <div class="wrap page-head">
+      <h1 data-en="The menu">La carta</h1>
+      <p data-en="Prices in dollars, before tax. It reads right here on your phone, no PDF to download.">Precios en dólares, sin impuesto. Se lee aquí mismo en el celular, sin descargar ningún PDF.</p>
+      <div class="actions" style="margin-top:24px">
+        <a class="btn btn-primary" href="/demos/restaurante/pedido/" data-en="Order for pickup">Pedir para recoger</a>
+      </div>
+    </div>
+
+    <nav class="jump" aria-label="Secciones de la carta" data-en-aria-label="Menu sections">
+      <div class="wrap"><ul id="saltos"></ul></div>
+    </nav>
+
+    <div class="wrap">
+      <div id="carta"></div>
+      <p class="carta-note" data-en="Tell us about allergies before ordering. Our kitchen uses wheat, dairy, egg, fish and shellfish.">Avise de sus alergias antes de pedir. En la cocina usamos trigo, lácteos, huevo, pescado y mariscos.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/demos/restaurante/js/data.js"></script>
+  <script src="/demos/restaurante/js/core.js"></script>
+  <script src="/demos/restaurante/js/toast.js"></script>
+  <script src="/demos/restaurante/js/shell.js"></script>
+  <script src="/demos/restaurante/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+1:"$Sreact.fragment"
+2:"/demos/dental/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/demos/dental/_next/static/chunks/0s7u0oswkfbz-.js"
+c:"/demos/dental/_next/static/chunks/1ngmgmtv686a1.js"
+d:I[5815,["$2","$b","$c"],"LangBand"]
+e:I[8081,["$2","$b","$c"],"Notifier"]
+11:"/demos/dental/_next/static/chunks/0h1b0g9p0jmf0.js"
+12:I[12805,["$2","$b","$c","$11"],"RevealInit"]
+13:I[12805,["$2","$b","$c","$11"],"Header"]
+14:I[12805,["$2","$b","$c","$11"],"Footer"]
+1b:I[22016,["$2","$b","$c","$11"],""]
+22:"ViewportBoundary"
+23:I[97367,["$2"],"$22"]
+24:"MetadataBoundary"
+25:I[97367,["$2"],"$24"]
+26:"$Sreact.suspense"
+27:I[27201,["$2"],"IconMark"]
+:HL["/demos/dental/_next/static/chunks/1eo6y6l5rwy8s.css","style"]
+:HL["/demos/dental/_next/static/chunks/3zl205fxto8ly.css","style"]
+6:X
+9:X
+9:C
+1a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"page-head","children":[["$","h1",null,{"children":"Ortodoncia"}],["$","div",null,{"className":"line-p","aria-hidden":"true"}],["$","p",null,{"children":"Brackets para alinear los dientes y la mordida."}]]}],["$","div",null,{"className":"two","style":{"paddingBottom":72},"children":[["$","div",null,{"children":[["$","h2",null,{"children":"Cómo es la cita"}],["$","p",null,{"children":["La primera cita dura unos ","30 min",". El doctor revisa tu caso y te dice cuántas citas necesitas y cuánto cuesta. El precio es «en consulta» porque depende de cada paciente."]}],["$","p",null,{"children":"Si prefieres pagar en cuotas, la clínica tiene planes de pago."}],["$","div",null,{"className":"row","children":[["$","$L1b",null,{"className":"btn main","href":"/demos/dental/agendar/?s=ortodoncia","children":"Agendar cita"}],["$","a",null,{"className":"btn line","href":"https://wa.me/17135550142?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%3A%20Ortodoncia.","children":"Preguntar por WhatsApp"}]]}]]}],["$","div",null,{"className":"pic","children":["$","img",null,{"src":"/demos/dental/img/sillon.jpg","alt":"Consultorio de Lumara Dental","loading":"lazy"}]}]]}],["$","div",null,{"className":"head","children":[["$","h2",null,{"children":"Otros servicios"}],["$","$L1b",null,{"href":"/demos/dental/servicios/","children":"Ver todos"}]]}],["$","div",null,{"className":"svcs three","style":{"marginBottom":96},"children":[["$","$L1b","diseno-de-sonrisa",{"className":"svc","href":"/demos/dental/servicios/diseno-de-sonrisa/","children":[["$","h3",null,{"children":"Diseño de sonrisa"}],"$L1c","$L1d"]}],"$L1e","$L1f"]}]]}],null,"$L20"]}],"p":"$@21","v":null,"s":"$6"}}]]
+18:[["children",{"s":{"n":"slug","t":"d","k":"ortodoncia","s":[]},"h":65632,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@19","v":"$9","s":"$6"},"c":"$Q1a"}]]
+16:[["children",{"s":"servicios","h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@17","v":"$9","s":"$6"},"c":"$Q18"}]]
+10:[["children",{"s":"(site)","h":131168,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/demos/dental/_next/static/chunks/0h1b0g9p0jmf0.js","async":true}]],["$","div",null,{"className":"cod","children":[["$","$L12",null,{}],["$","$L13",null,{}],["$","main",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}],["$","$L14",null,{}]]}]]}],"p":"$@15","v":null,"s":"$6"},"c":"$Q16"}]]
+a:[["children",{"s":"dental","h":131168,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/dental/_next/static/chunks/1eo6y6l5rwy8s.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/demos/dental/_next/static/chunks/3zl205fxto8ly.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/dental/_next/static/chunks/0s7u0oswkfbz-.js","async":true}],["$","script","script-1",{"src":"/demos/dental/_next/static/chunks/1ngmgmtv686a1.js","async":true}]],["$","div",null,{"className":"TrMTeq_variable -OQLla_variable","children":[["$","$Ld",null,{}],["$","$Le",null,{"accent":"#1D7B89"}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}]]}],"p":"$@f","v":null,"s":"$6"},"c":"$Q10"}]]
+7:[["children",{"s":"demos","h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/demos/dental/_next/static/chunks/1ua2kfq9s-me6.js","async":true}]],["$","html",null,{"lang":"es","suppressHydrationWarning":true,"children":["$","body",null,{"style":{"margin":0},"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L23",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ortodoncia · Lumara Dental"}],["$","meta","1",{"name":"description","content":"Brackets para alinear los dientes y la mordida."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/demos/dental/logo/mark.svg"}],["$","$L27","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@28","v":null,"s":"$6"}},"a":"$@29","u":"$@2a","b":"5H1UzwjlOTBRmeld5xeMo"}
+2b:I[97367,["$2"],"OutletBoundary"]
+1c:["$","p",null,{"children":"Planificamos forma, color y tamaño de tus dientes antes de tocar uno."}]
+1d:["$","span",null,{"className":"meta","children":["Cita de ","1 h"]}]
+1e:["$","$L1b","carillas-de-resina",{"className":"svc","href":"/demos/dental/servicios/carillas-de-resina/","children":[["$","h3",null,{"children":"Carillas de resina"}],["$","p",null,{"children":"Corrigen manchas, desgaste y espacios en una o dos citas."}],["$","span",null,{"className":"meta","children":["Cita de ","1 h 30 min"]}]]}]
+1f:["$","$L1b","endodoncia",{"className":"svc","href":"/demos/dental/servicios/endodoncia/","children":[["$","h3",null,{"children":"Endodoncia"}],["$","p",null,{"children":"Tratamiento de conducto para salvar el diente y quitar el dolor."}],["$","span",null,{"className":"meta","children":["Cita de ","1 h 30 min"]}]]}]
+20:["$","$L2b",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+6:300
+2c:null
+2a:true
+6:C
+29:0
+19:"$undefined"
+17:"$undefined"
+15:"$undefined"
+f:"$undefined"
+8:"$undefined"
+5:"$undefined"
+28:"$undefined"
+21:"$undefined"

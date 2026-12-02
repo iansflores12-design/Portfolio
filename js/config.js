@@ -4,11 +4,10 @@ export const LINKS = {
   email: 'ian.sflores12@gmail.com',
   github: 'https://github.com/iansflores12-design',
   discordUser: 'ianflores__',
-  // Landing de la agencia. Mientras no exista el dominio, el botón sale marcado.
-  agencia: '[EDITAR] https://dominio-de-la-agencia',
+  // WhatsApp para clientes, con código de país y solo dígitos (ej. '50499999999').
+  whatsapp: '[EDITAR]',
 };
 
-// Nombre provisional de la agencia (puede vivir bajo la marca Tree).
-export const AGENCY_NAME = '[NOMBRE_AGENCIA]';
+export const AGENCY_NAME = 'Tree';
 
 export const isPlaceholder = (value) => String(value).includes('[EDITAR]');

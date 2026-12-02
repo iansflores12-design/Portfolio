@@ -1,31 +1,19 @@
 // Los otros proyectos. Para agregar uno, suma un objeto a `projects`.
 // Cualquier texto puede ser "texto" o { es: 'texto', en: 'text' }.
-import { AGENCY_NAME } from './config.js';
+const b = (es, en) => ({ es, en });
 
 export const projects = [
   {
-    name: 'AgroResilience',
-    status: 'Nominación global · NASA Space Apps 2026',
-    description: 'Representé a Tegucigalpa en el NASA Space Apps Challenge 2026 con AgroResilience y quedó entre los nominados globales.',
-    links: [{ label: 'Abrir agroresilience.app', href: 'https://agroresilience.app' }],
-  },
-  {
-    name: AGENCY_NAME,
-    status: 'En lanzamiento',
-    description: 'Agencia para negocios locales de Tegucigalpa: web ultrarrápida, Google Maps en orden y placa NFC de reseñas.',
-    links: [{ label: 'Ver la sección', href: '#agencia' }, { label: 'Por qué Google Maps', href: '#post-agencia-local' }],
-  },
-  {
     name: 'Tree',
-    status: 'En planificación',
-    description: 'Mi futuro ecosistema tecnológico y startup: hardware, software e IA bajo un mismo techo.',
-    links: [],
+    status: b('Agencia web en marcha', 'Web agency, now open'),
+    description: b('Hoy es mi agencia de sitios web. La meta es un ecosistema de hardware, software e IA.', 'Today it is my web agency. The goal is a hardware, software and AI ecosystem.'),
+    links: [{ label: b('Ver la agencia', 'See the agency'), href: '/agencia/' }],
   },
   {
     name: 'Redacted File',
-    status: 'Desarrollo temprano',
-    description: 'Juego 1 de la pentalogía Entropy & Power: thriller de investigación y terminal en 2D/3D.',
-    links: [{ label: 'Leer el anuncio', href: '#post-redacted-file' }],
+    status: b('Desarrollo temprano', 'Early development'),
+    description: b('Juego 1 de la pentalogía Entropy & Power: thriller de investigación y terminal en 2D/3D.', 'Game 1 of the Entropy & Power pentalogy: an investigation and terminal thriller in 2D/3D.'),
+    links: [{ label: b('Leer el anuncio', 'Read the announcement'), href: '#post-redacted-file' }],
   },
 ];
 

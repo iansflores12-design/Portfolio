@@ -1,18 +1,15 @@
-import { LINKS, isPlaceholder } from './config.js';
-import { applyI18n, t, loc } from './i18n.js';
-import { projects, stack } from './projects.js';
-import { setup } from './setup.js';
-import { posts } from './blog.js';
-import { recs } from './recs.js';
-import { initPortals } from './portal.js';
-import { initFlowers, initReveal, mountModel } from './flowers.js';
-import { initCovers } from './covers.js';
-import { initMacSaver } from './macsaver.js';
-import { initGlass } from './glass.js';
-import { initDecode } from './decode.js';
-import { initDotMatrix } from './dotmatrix.js';
-import { initNfcPlate } from './nfcplate.js';
-import { initOrb } from './orb.js';
+import { LINKS, isPlaceholder } from '../config.js';
+import { t, loc } from '../i18n.js';
+import { initShell } from '../shell/shell.js';
+import { projects, stack } from '../projects.js';
+import { setup } from '../setup.js';
+import { posts } from '../blog.js';
+import { recs } from '../recs.js';
+import { initFlowers, mountModel } from '../flowers.js';
+import { initPortals } from '../portal.js';
+import { initCovers } from '../covers.js';
+import { initGlass } from '../glass.js';
+import { initOrb } from '../orb.js';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -34,32 +31,21 @@ function linkTo(value, label, { className = '', href = value } = {}) {
   return el('a', { class: className, href, target: '_blank', rel: 'noopener' }, label);
 }
 
-function renderCore() {
-  $('#coreLink').href = LINKS.cleargrade;
-  $('#projects').append(...projects.map((project) => el('li', { class: 'card' },
-    el('h4', {}, loc(project.name)),
+function renderProjects() {
+  $('#projects').replaceChildren(...projects.map((project) => el('li', { class: 'card' },
+    el('h3', {}, loc(project.name)),
     el('span', { class: 'card-status' }, loc(project.status)),
     el('p', {}, loc(project.description)),
     ...project.links.map((link) => el('a', link.href.startsWith('http') ? { href: link.href, target: '_blank', rel: 'noopener' } : { href: link.href }, loc(link.label))),
   )));
 }
 
-function renderAgency() {
-  const link = $('#agencyLink');
-  if (!link) return; // sin landing de la agencia todavía: no se muestra el botón
-  if (isPlaceholder(LINKS.agencia)) {
-    link.replaceWith(linkTo(LINKS.agencia, link.textContent, { className: 'btn' }));
-  } else {
-    Object.assign(link, { href: LINKS.agencia, target: '_blank', rel: 'noopener' });
-  }
-}
-
 function renderSetup() {
-  $('#setupGrid').append(...setup.map((group) => el('article', { class: 'setup-card' },
+  $('#setupGrid').replaceChildren(...setup.map((group) => el('article', { class: 'setup-card' },
     el('h3', {}, loc(group.title)),
     el('dl', {}, ...group.specs.map(([label, value]) => el('div', {}, el('dt', {}, loc(label)), el('dd', {}, loc(value))))),
   )));
-  $('#stackChips').append(...stack.map((item) => el('li', {}, item)));
+  $('#stackChips').replaceChildren(...stack.map((item) => el('li', {}, item)));
 }
 
 function postBlock(block) {
@@ -89,7 +75,7 @@ function postBlock(block) {
 }
 
 function renderBlog() {
-  $('#posts').append(...posts.map((post) => {
+  $('#posts').replaceChildren(...posts.map((post) => {
     const meta = el('span', { class: 'post-meta' }, el('time', { datetime: post.date }, post.date), ` · ${loc(post.tag)}`);
     if (post.featured) meta.append(el('span', { class: 'badge' }, t('blog_featured')));
     const share = el('button', { class: 'post-share', type: 'button' }, t('blog_copy'));
@@ -121,15 +107,15 @@ function renderBlog() {
       });
       return button;
     }));
+  document.querySelector('.post-filters')?.remove();
   $('#posts').before(filters);
 
-  // Abre la entrada cuando se llega por su enlace (#post-…).
-  const openFromHash = () => {
-    const target = location.hash.startsWith('#post-') && document.getElementById(location.hash.slice(1));
-    if (target) { target.open = true; target.scrollIntoView(); }
-  };
-  addEventListener('hashchange', openFromHash);
-  openFromHash();
+}
+
+// Abre la entrada cuando se llega por su enlace (#post-…).
+function openFromHash() {
+  const target = location.hash.startsWith('#post-') && document.getElementById(location.hash.slice(1));
+  if (target) { target.open = true; target.scrollIntoView(); }
 }
 
 function renderRecs() {
@@ -145,13 +131,12 @@ function renderRecs() {
     if (item.href) info.append(el('a', { href: item.href, target: '_blank', rel: 'noopener' }, `${loc(item.cta)} ->`));
     return el('li', { class: 'rec rec-with-cover' }, cover, info);
   };
-  $('#recs').append(...recs.map((group) => el('article', { class: 'rec-box' },
+  $('#recs').replaceChildren(...recs.map((group) => el('article', { class: 'rec-box' },
     el('h3', {}, loc(group.title)),
     el('ul', {}, ...(group.items.length
       ? group.items.map(row(group.id))
       : [el('li', { class: 'rec' }, el('span', { class: 'is-placeholder rec-empty', title: t('recs_empty') }, `[EDITAR] ${t('recs_empty')}`))])),
   )));
-  $('#recs').append(el('canvas', { class: 'glass glass-art', 'data-scene': 'flower', 'aria-hidden': 'true' }));
 }
 
 function renderLinks() {
@@ -162,82 +147,24 @@ function renderLinks() {
       ? linkTo(LINKS.discordUser, t('contact_discord'))
       : el('b', {}, LINKS.discordUser)],
   ];
-  $('#contactList').append(...rows.map(([label, value]) => el('li', {}, el('span', {}, label), value)));
+  $('#contactList').replaceChildren(...rows.map(([label, value]) => el('li', {}, el('span', {}, label), value)));
 }
 
-function initForm() {
-  const status = $('#formStatus');
-  $('#contactForm').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const form = event.target;
-    if (!form.reportValidity()) return;
-    if (isPlaceholder(LINKS.email)) {
-      status.textContent = t('form_missing');
-      status.classList.add('error');
-      return;
-    }
-    const name = form.elements.name.value.trim();
-    const subject = encodeURIComponent(`${t('form_subject')} ${name}`);
-    const body = encodeURIComponent(form.elements.message.value);
-    location.href = `mailto:${LINKS.email}?subject=${subject}&body=${body}`;
-  });
+function renderAll() {
+  renderProjects();
+  renderSetup();
+  renderRecs();
+  renderBlog();
+  renderLinks();
 }
 
-function initThemeToggle() {
-  const root = document.documentElement;
-  const button = $('#themeToggle');
-  const meta = $('meta[name="theme-color"]');
-  const sync = () => {
-    const dark = root.dataset.theme === 'dark';
-    button.setAttribute('aria-label', t(dark ? 'theme_to_light' : 'theme_to_dark'));
-    meta.content = dark ? '#000000' : '#ffffff';
-  };
-  button.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    sync();
-    document.dispatchEvent(new CustomEvent('site:theme'));
-  });
-  sync();
-}
-
-function initNavSpy() {
-  const links = new Map([...document.querySelectorAll('.nav a')].map((link) => [link.getAttribute('href').slice(1), link]));
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      for (const [id, link] of links) {
-        const active = id === entry.target.id;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      }
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  for (const id of links.keys()) {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  }
-}
-
-applyI18n();
-renderCore();
-renderAgency();
-renderSetup();
-renderRecs();
-renderBlog();
-renderLinks();
-initForm();
-initThemeToggle();
-initNavSpy();
-initDotMatrix($('#dotmatrix'));
-initNfcPlate($('#nfcPlate'));
+initShell();
+renderAll();
+openFromHash();
+addEventListener('hashchange', openFromHash);
 initOrb($('#orb'));
 initFlowers($('#flowers'));
 initPortals($('[data-flower="gun"]'));
-initDecode();
-initReveal();
 initGlass();
 initCovers();
-initMacSaver($('#macSaver'));
-$('#year').textContent = String(new Date().getFullYear());
+document.addEventListener('site:lang', () => { renderAll(); initCovers(); });

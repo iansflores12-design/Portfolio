@@ -6,6 +6,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lang = 'en';
 let market = 'us';
 try { lang = localStorage.getItem('sbh-lang') || 'en'; market = localStorage.getItem('sbh-market') || 'us'; } catch {}
+// ?pais=hn abre directo la versión de Honduras (para mandar el enlace a un cliente).
+if (new URLSearchParams(location.search).get('pais') === 'hn') {
+  market = 'hn';
+  lang = 'es';
+  try { localStorage.setItem('sbh-market', market); localStorage.setItem('sbh-lang', lang); } catch {}
+}
 const L = (en, es) => (lang === 'es' ? es : en);
 function applyLang() {
   document.documentElement.lang = lang;

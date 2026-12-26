@@ -1,6 +1,6 @@
 """Secuencia 3D de /agencia/seo-geo/ con Blender (pip install bpy).
    python3 render.py <texturas> <salida> <d|m> <inicio> <fin> [paso] [muestras]
-   d = horizontal, m = vertical para móvil. Son 180 cuadros (0 a 179)."""
+   d = horizontal, m = vertical para móvil. Son 276 cuadros (0 a 275)."""
 import bpy, bmesh, json, math, os, sys, time
 import addon_utils
 from mathutils import Euler
@@ -159,7 +159,7 @@ cu.materials.append(chrome)
 tree = bpy.data.objects.new('tree', cu); sc.collection.objects.link(tree); tree.parent = body
 tree.rotation_euler = (0, math.pi, 0); tree.location = (0, -1.0, -T/2 - 0.05)
 
-m, mix, s0 = screen_mat('pantalla', ['busqueda', 'web', 'ia'], 0.42, 0.05)
+m, mix, s0 = screen_mat('pantalla', ['cerrajero', 'barberia', 'perfil', 'busqueda', 'web', 'reserva', 'panel', 'ia', 'marca', 'generica', 'web', 'agro'], 0.42, 0.05)
 front = bpy.data.objects.new('frente', None); sc.collection.objects.link(front); front.parent = rig
 plate('cristal', W - 0.14, H - 0.14, 1.13, T/2 - 0.06, T/2 + 0.012, [black, black], 0.02, front)
 plate('pantalla', SW, SH, 0.94, T/2 + 0.004, T/2 + 0.02, [black, m], 0, front)
@@ -201,39 +201,44 @@ def ease(f, a, b):
     return t * t * t * (t * (6 * t - 15) + 10)
 
 
-def track(f, keys):
-    v = keys[0][1]
-    for (fa, va), (fb, vb) in zip(keys, keys[1:]):
-        if f >= fa: v = va + (vb - va) * ease(f, fa, fb)
-    return v
+def flow(f, keys):
+    """Curva continua por los puntos (Catmull-Rom): pasa por cada pose sin frenar en ella."""
+    if f <= keys[0][0]: return keys[0][1]
+    if f >= keys[-1][0]: return keys[-1][1]
+    k = next(i for i in range(len(keys) - 1) if keys[i][0] <= f < keys[i + 1][0])
+    (f0, v0), (f1, v1) = keys[k], keys[k + 1]
+    slope = lambda a, b: (b[1] - a[1]) / (b[0] - a[0])
+    m0 = slope(keys[k - 1], keys[k + 1]) if k else slope(keys[k], keys[k + 1])
+    m1 = slope(keys[k], keys[k + 2]) if k + 2 < len(keys) else 0
+    h = f1 - f0; t = (f - f0) / h
+    return v0*(2*t**3 - 3*t**2 + 1) + h*m0*(t**3 - 2*t**2 + t) + v1*(3*t**2 - 2*t**3) + h*m1*(t**3 - t**2)
 
 
-BEATS = ((72, 84), (84, 96), (96, 108), (108, 120))  # diseño, estructura, datos, ficha
+# cuadro en que cada pantalla empieza a sustituir a la anterior
+CUTS = (22, 46, 58, 82, 94, 122, 160, 180, 204, 216, 229)
+# capas mientras la IA "lee" la web: diseño, estructura, datos, ficha
+BEATS = ((139, 147), (147, 153), (153, 159), (159, 166))
 
 
 def pose(f):
-    ex = ease(f, 56, 76) - ease(f, 121, 139)
-    mix[0].default_value = ease(f, 44, 52)
-    mix[1].default_value = ease(f, 124, 132)
+    ex = ease(f, 140, 152) - ease(f, 159, 170)
+    for k, at in enumerate(CUTS): mix[k].default_value = ease(f, at, at + 6)
+    # giro: vuelta completa tras la reserva (360) y media vuelta final para enseñar el logo (540)
+    ry = flow(f, [(0, -58), (12, -26), (26, 6), (42, 22), (56, -4), (70, -24), (84, -10), (98, 14), (112, 20), (118, 60), (127, 300), (134, 344), (144, 318), (156, 306), (166, 326), (176, 350), (190, 372), (204, 350), (216, 338), (230, 366), (242, 342), (252, 360), (262, 482), (275, 526)])
+    rx = flow(f, [(0, 9), (20, -4), (44, 6), (68, -5), (92, 5), (110, -7), (132, 4), (152, 9), (174, -3), (196, 7), (218, -6), (242, 5), (262, 3), (275, 0)])
+    rz = flow(f, [(0, -14), (22, 2), (48, -4), (74, 4), (100, -3), (122, 7), (138, 0), (166, 0), (188, 4), (212, -4), (238, 4), (260, -2), (275, 0)])
+    s = flow(f, [(0, 1.02), (30, 0.95), (62, 1.0), (88, 0.94), (110, 1.12), (128, 0.92), (138, 0.93), (152, 0.84), (164, 0.88), (180, 1.02), (204, 0.94), (218, 1.06), (244, 0.95), (275, 0.98)])
+    x = flow(f, [(0, 6.0), (30, 7.2), (62, 6.2), (92, 7.2), (112, 6.6), (132, 7.0), (152, 6.0), (174, 6.4), (200, 7.2), (222, 6.3), (246, 7.1), (275, 6.8)])
+    y = flow(f, [(0, -0.4), (34, 0.3), (66, -0.3), (98, 0.3), (112, -0.5), (134, 0.2), (160, 0), (188, 0.3), (214, -0.3), (240, 0.3), (275, 0)])
     if MOBILE:
-        rx = track(f, [(0, -16), (30, 0), (54, 0), (76, -56), (121, -58), (141, 0), (158, 0), (178, 0)])
-        ry = track(f, [(0, -48), (30, 9), (54, -9), (76, 0), (121, 0), (141, 9), (158, -7), (178, -188)])
-        rz = track(f, [(0, 9), (30, 0), (54, 0), (76, 30), (121, 24), (141, 0), (178, 0)])
-        x = 0
-        y = track(f, [(0, -5.2), (30, -5.4), (54, -5.4), (76, -5.0), (121, -5.0), (141, -5.4), (158, -5.4), (178, -4.6)])
-        s = track(f, [(0, 1.04), (30, 0.98), (54, 0.98), (76, 0.76), (121, 0.76), (141, 0.98), (178, 0.98)])
+        x = (x - 6.6) * 0.5
+        y = y - 5.5 + 0.7 * ex
+        s = 0.93 + (s - 0.96) * 0.5 - 0.13 * ex
+        rx += -62 * ex; rz += 28 * ex; ry += (360 - ry) * ex if 134 < f < 176 else 0
         gap, lift, opened = 2.3, 0, 4.6
-        rig.rotation_mode = 'XYZ'
-        rot = Euler((math.radians(rx), 0, 0)).to_matrix() @ Euler((0, math.radians(ry), 0)).to_matrix() @ Euler((0, 0, math.radians(rz))).to_matrix()
     else:
-        rx = track(f, [(0, 6), (30, 0), (54, 0), (76, 9), (121, 9), (141, 0), (178, 0)])
-        ry = track(f, [(0, -64), (30, -14), (54, -20), (76, -50), (121, -56), (141, -16), (158, -8), (178, -196)])
-        rz = track(f, [(0, -13), (30, 0), (178, 0)])
-        x = track(f, [(0, 6.2), (30, 6.8), (54, 6.8), (76, 6.0), (121, 6.0), (141, 6.8), (158, 6.8), (178, 6.8)])
-        y = 0
-        s = track(f, [(0, 1.06), (30, 1), (54, 1), (76, 0.84), (121, 0.84), (141, 1), (178, 1)])
         gap, lift, opened = 4.5, 0.8, 1.9
-        rot = Euler((math.radians(rx), 0, 0)).to_matrix() @ Euler((0, math.radians(ry), 0)).to_matrix() @ Euler((0, 0, math.radians(rz))).to_matrix()
+    rot = Euler((math.radians(rx), 0, 0)).to_matrix() @ Euler((0, math.radians(ry), 0)).to_matrix() @ Euler((0, 0, math.radians(rz))).to_matrix()
     rig.rotation_euler = rot.to_euler(); rig.location = (x, y, 0); rig.scale = (s, s, s)
     act = [ease(f, a - 4, a + 3) - ease(f, b - 4, b + 3) for a, b in BEATS]
     shift = opened * sum(act[1:]) / 2  # la pila se abre justo encima de la capa activa
@@ -247,10 +252,10 @@ def pose(f):
         strength[i].default_value = 1 - 0.75 * ex * (1 - on)
         if i:
             for c in o.children: c.hide_render = ex < 0.02
-    t = ease(f, 156, 179)
+    t = ease(f, 250, 275)
     sweep.data.energy = 1500 * t
-    logo.inputs['Emission Strength'].default_value = 0.85 * ease(f, 166, 179)
-    hilight.inputs['Emission Strength'].default_value = 1.6 * ease(f, 168, 177)
+    logo.inputs['Emission Strength'].default_value = 0.85 * ease(f, 258, 271)
+    hilight.inputs['Emission Strength'].default_value = 1.6 * ease(f, 262, 273)
     sweep.location.x = rig.location.x - 16 + 11 * t
 
 

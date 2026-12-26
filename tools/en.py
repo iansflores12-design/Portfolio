@@ -22,7 +22,7 @@ LD = {
     'Varias secciones, español e inglés, formulario y SEO local básico. Pago único.': 'Several sections, Spanish and English, form and basic local SEO. One-time fee.',
     'Se cotiza según el alcance.': 'Quoted by scope.',
     'Mensualidad (obligatoria con backend)': 'Monthly plan (required with a backend)',
-    'Cambios de contenido, monitoreo de velocidad y soporte.': 'Content changes, speed monitoring and support.',
+    'Desde el segundo mes. Mantenimiento, corrección de errores y soporte 24/7 con agentes de IA.': 'From the second month. Maintenance, bug fixes and 24/7 support with AI agents.',
 }
 
 

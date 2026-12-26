@@ -7,7 +7,14 @@
   root.dataset.theme = theme || (light ? 'light' : 'dark');
   var asked = new URLSearchParams(location.search).get('lang');
   if (asked === 'en' || asked === 'es') { try { localStorage.setItem('lang', asked); } catch (e) {} }
-  root.lang = (asked === 'en' || asked === 'es') ? asked : lang || (/^en/i.test(navigator.language) ? 'en' : 'es');
+  // Páginas con una dirección por idioma (data-alt): manda la dirección. Solo se salta a la otra si la
+  // persona ya eligió idioma; nunca por el navegador, porque Google rastrea en inglés y perdería la española.
+  if (root.dataset.alt) {
+    var wanted = (asked === 'en' || asked === 'es') ? asked : lang;
+    if (wanted && wanted !== root.lang) location.replace(root.dataset.alt + location.hash);
+  } else {
+    root.lang = (asked === 'en' || asked === 'es') ? asked : lang || (/^en/i.test(navigator.language) ? 'en' : 'es');
+  }
 
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };

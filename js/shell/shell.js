@@ -29,15 +29,16 @@ function header(current) {
   return bar;
 }
 
-function pager(index) {
-  const prev = CHAPTERS[index - 1];
+function pager(index, sub) {
+  // Una subpágina vuelve a su capítulo, no al anterior.
+  const prev = CHAPTERS[sub ? index : index - 1];
   const next = CHAPTERS[index + 1];
   const nav = document.createElement('nav');
   nav.className = 'pager wrap';
   nav.setAttribute('aria-label', 'Capítulos');
   const link = (c, es, en, cls) => `<a class="pager-link ${cls}" href="${c.path}"><small data-en="${en}">${es}</small><strong>${c.num} ${label(c)}</strong></a>`;
   nav.innerHTML = `
-    ${prev ? link(prev, '← Capítulo anterior', '← Previous chapter', 'prev') : '<span></span>'}
+    ${prev ? link(prev, sub ? '← Volver' : '← Capítulo anterior', sub ? '← Back' : '← Previous chapter', 'prev') : '<span></span>'}
     <p class="pager-count">${index} / ${CHAPTERS.length - 1}</p>
     ${next ? link(next, 'Siguiente capítulo →', 'Next chapter →', 'next') : link(CHAPTERS[0], 'Volver →', 'Back →', 'next')}`;
   return nav;
@@ -54,7 +55,7 @@ export function initShell() {
   const foot = document.createElement('footer');
   foot.className = 'footer wrap';
   foot.innerHTML = `<p><span class="tree-logo small" aria-hidden="true"></span> © ${new Date().getFullYear()} Ian F · Tree · <span data-en="handmade · no frameworks">hecho a mano · sin frameworks</span></p>`;
-  main.after(pager(index), foot);
+  main.after(pager(index, document.body.dataset.sub), foot);
 
   const theme = bar.querySelector('.theme-toggle');
   const meta = document.querySelector('meta[name="theme-color"]');

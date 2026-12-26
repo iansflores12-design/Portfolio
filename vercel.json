@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/agencia/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/agencia/", "permanent": true },
+    { "source": "/agencia", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/agencia/", "permanent": true },
     {
       "source": "/propuesta/PCBH",
       "destination": "https://pcbh.ianf.tech/propuesta/PCBH",

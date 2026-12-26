@@ -11,7 +11,7 @@ python3 -m http.server 4173
 
 ## Capítulos
 
-`/` portada, `/agencia/` (Tree), `/encuesta/` (cuestionario a pantalla completa), `/cleargrade/`, `/agroresilience/`, `/sobre-mi/`.
+`/` portada, `/agencia/` (Tree), `/agencia/seo-geo/` (SEO y GEO, película 3D), `/encuesta/` (cuestionario a pantalla completa), `/cleargrade/`, `/agroresilience/`, `/sobre-mi/`.
 
 ## Editar
 
@@ -24,6 +24,18 @@ python3 -m http.server 4173
 | Proyectos, setup, recomendaciones, blog | `js/projects.js`, `js/setup.js`, `js/recs.js`, `js/blog.js` |
 | Colores | `css/styles.css` |
 | Project ID de Clarity | `js/boot.js` |
+
+## Inglés de la agencia
+
+`/en/agencia/` y `/en/agencia/seo-geo/` se generan desde el español. Después de editar esas páginas:
+
+```bash
+python3 tools/en.py
+```
+
+## Película 3D de SEO y GEO
+
+`tools/seo-geo/`: `pantallas.js` hace las pantallas, `render.py` renderiza los 180 cuadros con Blender (`pip install bpy`) y `empaquetar.sh` los pasa a WebP en `assets/seo-geo/`.
 
 ## Imágenes de los casos
 

@@ -1,0 +1,123 @@
+/* /agencia/seo-geo/ — película 3D guiada por el scroll y secciones de detalle. */
+body[data-sub='seo-geo'] { overflow-x: clip; }
+
+/* Sin JS, con ahorro de datos o con movimiento reducido: los mismos textos, apilados y con imagen fija. */
+.film { background: #000; color: #f5f5f5; }
+.film-canvas, .film-shade { display: none; }
+.film-pin { display: grid; gap: 5rem; width: min(100% - 2rem, 1040px); margin-inline: auto; padding-block: 4rem 2rem; }
+.beat h1, .beat h2 { font: 600 clamp(2.375rem, 5.2vw, 5.25rem)/1.02 var(--display); letter-spacing: -0.045em; text-wrap: balance; }
+.beat > p { margin-top: 1.25rem; max-width: 34ch; font-size: clamp(1.0625rem, 1.45vw, 1.375rem); line-height: 1.45; color: #b9b9b4; text-wrap: pretty; }
+.beat ol { display: grid; gap: 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.beat li h3 { font: 600 1.375rem/1.2 var(--display); letter-spacing: -0.025em; }
+.beat li p { margin-top: 0.375rem; max-width: 36ch; color: #b9b9b4; font-size: 1.0625rem; line-height: 1.45; }
+.still { width: min(100%, 30rem); height: auto; margin-top: 2rem; }
+.film-note { color: #8f8f8a; font-size: 0.8125rem; }
+body[data-sub='seo-geo'] .film .btn { background: transparent; border-color: #5a5a5a; color: #f5f5f5; border-radius: 999px; padding-inline: 1.5rem; }
+body[data-sub='seo-geo'] .film .btn:hover { border-color: #f5f5f5; color: #f5f5f5; }
+body[data-sub='seo-geo'] .film .btn-primary { background: #f5f5f5; border-color: #f5f5f5; color: #0b0b0b; }
+body[data-sub='seo-geo'] .film .btn-primary:hover { color: #0b0b0b; }
+body[data-sub='seo-geo'] .film .btn:active { transform: scale(0.97); }
+
+@media (min-width: 720px) {
+  .film:not(.on) .beat:has(.still) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-content: center; }
+  .film:not(.on) .beat > :not(.still) { grid-column: 1; }
+  .film:not(.on) .still { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+}
+
+/* Modo película */
+.film.on { height: 820svh; }
+.film.on .film-pin {
+  position: sticky; top: var(--bar, 3.5rem); display: block; width: 100%; height: calc(100svh - var(--bar, 3.5rem));
+  padding: 0; overflow: hidden; contain: paint;
+}
+.film.on .still { display: none; }
+.film.on .film-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+@media (min-aspect-ratio: 17/9) { .film.on .film-canvas { object-fit: contain; object-position: center; } }
+.film.on .film-shade { display: block; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #000 18%, transparent 48%); }
+.film.on .beat {
+  position: absolute; inset: 0 auto 0 max(1.5rem, calc(50vw - 640px)); width: min(41vw, 35rem);
+  display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateY(28px);
+  transition: opacity 260ms ease, transform 460ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 260ms;
+}
+.film.on .beat.past { transform: translateY(-28px); }
+.film.on .beat.now { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.film.on .film-note { position: absolute; left: max(1.5rem, calc(50vw - 640px)); bottom: 1.25rem; }
+
+/* Capas: la activa abre su texto */
+.film.on .beat-layers h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); }
+.film.on .beat li { position: relative; padding-left: 1.25rem; color: #85857f; transition: color 260ms ease; }
+.film.on .beat li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #f5f5f5; transform: scaleY(0); transform-origin: top; transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1); }
+.film.on .beat li.now { color: #f5f5f5; }
+.film.on .beat li.now::before { transform: none; }
+.film.on .beat li p { opacity: 0.55; transition: opacity 260ms ease; }
+.film.on .beat li.now p { opacity: 1; }
+
+@media not all and (min-aspect-ratio: 23/20) {
+  .film.on .film-canvas { object-fit: contain; object-position: center bottom; }
+  .film.on .film-shade { background: linear-gradient(180deg, #000 20%, transparent 42%); }
+  .film.on .beat { inset: 0 1.25rem auto; width: auto; padding-top: clamp(1.25rem, 4svh, 3rem); justify-content: flex-start; }
+  .film.on .beat h1, .film.on .beat h2 { font-size: clamp(2rem, 9.4vw, 4rem); }
+  .film.on .beat > p { margin-top: 0.75rem; max-width: 36ch; }
+  .film.on .beat-layers h2 { font-size: clamp(1.625rem, 7vw, 3rem); }
+  .film.on .beat .actions { margin-top: 1.25rem; }
+  /* En vertical solo cabe la capa activa */
+  .film.on .beat ol { display: grid; margin-top: 1rem; }
+  .film.on .beat li { grid-area: 1 / 1; opacity: 0; transition: opacity 220ms ease; }
+  .film.on .beat li.now { opacity: 1; }
+  .film.on .film-note { left: 1.25rem; right: 1.25rem; bottom: 0.5rem; font-size: 0.75rem; text-align: center; }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 23/20) {
+  .film.on .beat h1, .film.on .beat h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+  .film.on .beat-layers h2 { font-size: 1.75rem; }
+  .film.on .beat ol { gap: 0.5rem; margin-top: 1rem; }
+  .film.on .beat li:not(.now) p { display: none; }
+}
+
+/* La barra se queda negra mientras la película llena la pantalla, también en modo claro. */
+.topbar.on-film { --bg: #000; --fg: #f5f5f5; --muted: #a8a8a3; --line: #262626; --accent: #f5f5f5; --on-accent: #0b0b0b; --line-strong: #f5f5f5; color: #f5f5f5; border-bottom-color: transparent; }
+
+/* Detalle */
+.duo { display: grid; gap: 2rem; }
+.duo h3 { font: 600 clamp(2.5rem, 7vw, 4.5rem)/1 var(--display); letter-spacing: -0.05em; }
+.duo p { margin-top: 0.875rem; max-width: 42ch; font-size: 1.1875rem; line-height: 1.5; }
+.cmp-wrap { margin-block: 3rem 1.25rem; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; text-align: left; }
+.cmp :is(th, td) { padding: 1rem 1.25rem; vertical-align: top; border-top: 1px solid var(--line); }
+.cmp thead :is(th, td) { border-top: 0; font-weight: 600; font-size: 1.125rem; }
+.cmp tbody th { width: 24%; font-weight: 500; color: var(--muted); }
+.cmp td { width: 38%; }
+.work { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.work div { display: grid; gap: 0.375rem 2rem; padding: 1.25rem 1.5rem; }
+.work div + div { border-top: 1px solid var(--line); }
+.work dt { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.025em; }
+.work dd { margin: 0; max-width: 60ch; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
+.honest { display: grid; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.honest > div { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+.honest > div + div { border-top: 1px solid var(--line); }
+.honest a { margin-top: auto; }
+.honest h3 { font: 600 1.5rem/1.15 var(--display); letter-spacing: -0.03em; }
+.honest p { margin: 0.75rem 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
+.honest a { font-size: 0.875rem; text-underline-offset: 3px; }
+.faq { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq summary { padding: 1.125rem 1.5rem; font-weight: 600; font-size: 1.125rem; cursor: pointer; }
+.faq p { padding: 0 1.5rem 1.375rem; max-width: 68ch; color: var(--muted); font-size: 1.0625rem; line-height: 1.55; }
+.closing h2 { max-width: 18ch; font: 600 clamp(2rem, 6vw, 4rem)/1.04 var(--display); letter-spacing: -0.045em; text-wrap: balance; }
+@media (min-width: 720px) {
+  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+  .work div { grid-template-columns: 15rem minmax(0, 1fr); align-items: baseline; }
+  .honest { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .honest > div + div { border-top: 0; border-left: 1px solid var(--line); }
+}
+/* En el teléfono cada fila de la tabla se vuelve un bloque */
+@media (max-width: 719px) {
+  .cmp :is(tbody, tr, th, td) { display: block; width: auto; }
+  .cmp thead { display: none; }
+  .cmp tr { padding: 1.125rem 1.25rem; }
+  .cmp tr + tr { border-top: 1px solid var(--line); }
+  .cmp tbody :is(th, td) { width: auto; padding: 0; border: 0; }
+  .cmp tbody td { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); margin-top: 0.625rem; }
+  .cmp tbody td::before { content: 'SEO'; font-weight: 600; }
+  .cmp tbody td + td::before { content: 'GEO'; }
+}

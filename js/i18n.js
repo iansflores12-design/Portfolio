@@ -34,6 +34,10 @@ export function applyI18n(root = document) {
     node.dataset.es ??= node.textContent;
     node.textContent = en ? node.dataset.en : node.dataset.es;
   }
+  // La agencia tiene dirección propia en inglés.
+  for (const a of root.querySelectorAll('a[href^="/agencia/"], a[href^="/en/agencia/"]')) {
+    a.setAttribute('href', a.getAttribute('href').replace(/^(\/en)?\/agencia\//, en ? '/en/agencia/' : '/agencia/'));
+  }
   for (const [data, attr] of ATTRS) {
     for (const node of root.querySelectorAll(`[${data}]`)) {
       node.dataset[`es${attr.replace('-', '')}`] ??= node.getAttribute(attr) ?? '';
@@ -44,8 +48,10 @@ export function applyI18n(root = document) {
 
 export function setLang(next) {
   if (!STRINGS[next] || next === getLang()) return;
-  document.documentElement.lang = next;
   try { localStorage.setItem('lang', next); } catch {}
+  const { alt } = document.documentElement.dataset;
+  if (alt) { location.href = alt; return; } // esta página tiene su propia dirección en el otro idioma
+  document.documentElement.lang = next;
   applyI18n();
   document.dispatchEvent(new CustomEvent('site:lang'));
 }

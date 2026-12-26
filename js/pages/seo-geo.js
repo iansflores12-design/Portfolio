@@ -82,10 +82,18 @@ const target = () => {
   return Math.min(Math.max(passed / room, 0), 1) * (TOTAL - 1);
 };
 
+// Cada mensaje sube con el scroll, se queda fijo mientras dura su tramo y se va al mismo ritmo.
+// Usa la posición exacta del scroll, sin suavizar: el texto va pegado al dedo.
+const FADE = 7; // cuadros que tarda en entrar o salir
 function text(frame) {
+  const step = (film.offsetHeight - pin.offsetHeight) / (TOTAL - 1); // píxeles de scroll por cuadro
   for (const { el, range: [from, to] } of beats) {
-    el.classList.toggle('now', frame >= from && frame <= to);
-    el.classList.toggle('past', frame > to);
+    const off = frame < from ? from - frame : frame > to ? to - frame : 0;
+    const shown = Math.max(1 - Math.abs(off) / FADE, 0);
+    el.style.opacity = shown;
+    el.style.transform = `translate3d(0, ${(off * step).toFixed(1)}px, 0)`;
+    el.style.visibility = shown > 0 ? 'visible' : 'hidden';
+    el.style.pointerEvents = shown > 0.6 ? 'auto' : 'none';
   }
   const active = layers.findLast((l) => frame >= Number(l.dataset.layer)) ?? layers[0];
   for (const l of layers) l.classList.toggle('now', l === active);
@@ -108,7 +116,7 @@ function tick() {
     ctx.drawImage(image, 0, 0);
     drawn = show;
   }
-  text(current);
+  text(goal);
   if (current !== goal) wake();
 }
 function wake() { if (!raf && on) raf = requestAnimationFrame(tick); }
@@ -121,6 +129,7 @@ function mode() {
   if (next === on) return;
   on = next;
   film.classList.toggle('on', on);
+  if (!on) for (const { el } of beats) el.removeAttribute('style');
   if (on) { measure(); current = target(); load(); wake(); } else run += 1;
   paintBar();
 }

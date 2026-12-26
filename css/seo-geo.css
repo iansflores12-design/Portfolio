@@ -37,11 +37,8 @@ body[data-sub='seo-geo'] .film .btn:active { transform: scale(0.97); }
 .film.on .beat {
   position: absolute; inset: 0 auto 0 var(--x); width: min(41vw, 35rem);
   display: flex; flex-direction: column; justify-content: center;
-  opacity: 0; visibility: hidden; transform: translateY(28px);
-  transition: opacity 260ms ease, transform 460ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 260ms;
+  background: none; will-change: transform, opacity; /* opacidad y posición las lleva el scroll (js) */
 }
-.film.on .beat.past { transform: translateY(-28px); }
-.film.on .beat.now { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .film.on .film-note { position: absolute; left: var(--x); bottom: 1.25rem; }
 
 /* Capas: la primera empieza a 1.1 veces el alto desde la derecha; el texto termina antes */

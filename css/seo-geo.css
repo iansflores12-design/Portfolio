@@ -55,7 +55,7 @@ body[data-sub='seo-geo'] .film .btn:active { transform: scale(0.97); }
 .film.on .beat li.now p { opacity: 1; }
 
 @media not all and (min-aspect-ratio: 7/5) {
-  .film.on .film-canvas { object-fit: contain; object-position: center bottom; }
+  .film.on .film-canvas { height: calc(100% - 2rem); object-fit: contain; object-position: center bottom; }
   .film.on .film-shade { background: linear-gradient(180deg, #000 20%, transparent 42%); }
   .film.on .beat, .film.on .beat-layers { inset: 0 1.25rem auto; width: auto; padding-top: clamp(1.25rem, 4svh, 3rem); justify-content: flex-start; }
   .film.on .beat h1, .film.on .beat h2 { font-size: clamp(2rem, 9.4vw, 4rem); }

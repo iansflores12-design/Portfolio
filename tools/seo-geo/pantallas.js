@@ -3,11 +3,11 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const out = process.argv[2];
-const W = 360, H = 780;
+const W = 360, H = 803; // 1280 × 2856, la proporción del Pixel 11 Pro
 const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">';
 const page = (css, body) => `<!doctype html><html lang="es"><meta charset="utf-8">${FONT}<style>*{box-sizing:border-box;margin:0}body{width:${W}px;height:${H}px;overflow:hidden;background:#0c0c0d;color:#f5f5f5;font:400 15px/1.45 'Google Sans',sans-serif}
-.st{display:flex;justify-content:space-between;padding:15px 30px 0;font-weight:600;font-size:14px;height:52px}${css}</style><body>${body}</body></html>`;
-const st = '<div class="st"><span>9:41</span><span>5G</span></div>';
+.st{display:flex;justify-content:space-between;padding:15px 30px 0;font-weight:500;font-size:14.5px;height:52px}.st svg{height:14px;margin-top:3px}.nav{position:absolute;left:50%;bottom:9px;width:112px;height:4px;margin-left:-56px;border-radius:4px;background:#e8e8e8}${css}</style><body>${body}</body></html>`;
+const st = '<div class="st"><span>9:30</span><svg viewBox="0 0 58 16" fill="#f5f5f5"><path d="M10 15 0 4.6a14.2 14.2 0 0 1 20 0Z"/><path d="M40 1v14H26Z"/><rect x="48" y="0" width="4" height="2" rx=".6"/><rect x="45.5" y="1.6" width="9" height="14" rx="2"/></svg></div><div class="nav"></div>';
 const img = (n) => `http://localhost:4173/demos/salud/img/${n}.webp`;
 
 const res = (t, s, u, on, pic) => `<div class="r ${on ? 'on' : ''}"><div><small>${u}</small><h3>${t}</h3><p>${s}</p></div>${pic ? `<img src="${img(pic)}">` : ''}</div>`;
@@ -29,7 +29,7 @@ const ai = page(`
 .g{padding:26px 22px 0;font-size:18px;line-height:1.5}.g b{font-weight:600;color:#fff}.g p+p{margin-top:14px}.g{color:#c9c9ce}
 .c{display:inline-block;padding:1px 9px;border-radius:12px;background:#d9ab43;color:#0b0b0b;font-size:12.5px;font-weight:600;vertical-align:2px}
 .s{margin:20px 18px 0;border-radius:20px;background:#17171a;overflow:hidden}.s img{width:100%;height:136px;object-fit:cover;object-position:50% 30%;display:block}.s div{padding:13px 17px 15px}.s small{color:#96969c;font-size:12.5px}.s h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
-.i{position:absolute;left:18px;right:18px;bottom:30px;padding:14px 18px;border-radius:26px;background:#1d1d1f;color:#85858b}`,
+.i{position:absolute;left:18px;right:18px;bottom:32px;padding:14px 18px;border-radius:26px;background:#1d1d1f;color:#85858b}`,
 `${st}<div class="u">¿Qué barbería en Little Havana atiende en español y abre el domingo?</div>
 <div class="g"><p><b>Barbería Brisa</b> atiende en español e inglés, de martes a domingo. <span class="c">1</span></p><p>Puedes elegir barbero, día y hora en su página. <span class="c">1</span></p></div>
 <div class="s"><img src="${img('hero')}"><div><small>1 · Fuente citada</small><h3>Barbería Brisa</h3></div></div><div class="i">Pregunta algo más</div>`);
@@ -58,6 +58,7 @@ const profile = page(`body{background:#121211}.h{height:300px;background:url(${i
   const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 3 });
   await p.goto('http://localhost:4173/demos/salud/?lang=es', { waitUntil: 'networkidle' });
   await p.addStyleTag({ content: '#aviso{height:44px;visibility:hidden}' });
+  await p.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<i style="position:fixed;z-index:99;left:50%;bottom:9px;width:112px;height:4px;margin-left:-56px;border-radius:4px;background:#e8e8e8"></i>'));
   await p.waitForTimeout(1200); await p.screenshot({ path: `${out}/web.png` });
   // Silueta del logo como polilíneas para extruirla en Blender.
   const svg = fs.readFileSync(`${__dirname}/../../assets/tree.svg`, 'utf8');

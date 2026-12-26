@@ -32,8 +32,10 @@ sc.world.use_nodes = True
 sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
 
 # ---------- geometría ----------
-W, H, T = 7.2, 15.14, 0.84
-SW, SH = 6.84, 14.82
+# Google Pixel 11 Pro, en centímetros: 71,9 × 152,7 × 8,4 mm y pantalla de 6,3 pulgadas
+W, H, T = 7.19, 15.27, 0.84
+SW, SH = 6.64, 14.75
+BAR_Y = H/2 - 2.6
 
 
 def outline(w, h, r, n=20):
@@ -102,47 +104,74 @@ def screen_mat(name, files, rough=0.12, spec=0.5):
     return m, mixes, p.inputs['Emission Strength']
 
 
-titan, _ = principled('titanio', (0.52, 0.505, 0.485), 1, 0.24)
+frame, _ = principled('marco mate', (0.12, 0.12, 0.124), 1, 0.4)
 edge, _ = principled('canto', (0.62, 0.60, 0.57), 1, 0.2)
 black, _ = principled('vidrio negro', (0.003, 0.003, 0.003), 0, 0.06, 1)
-backm, _ = principled('espalda', (0.006, 0.006, 0.0065), 0.0, 0.4, 0.0)
-backm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.3
+backm, bk = principled('espalda mate', (0.007, 0.007, 0.0075), 0.0, 0.5)
+bk.inputs['Specular IOR Level'].default_value = 0.3
+visor, _ = principled('cristal de la barra', (0.002, 0.002, 0.002), 0, 0.14)
+ring, _ = principled('aro de lente', (0.05, 0.05, 0.053), 1, 0.3)
+lens, _ = principled('lente', (0.001, 0.001, 0.002), 0, 0.2, 0.35)
+iris, _ = principled('iris', (0.004, 0.007, 0.02), 0, 0.15, 0.4)
+hole, _ = principled('hueco', (0.001, 0.001, 0.001), 0, 0.8)
+flash, _ = principled('flash', (0.75, 0.72, 0.62), 0, 0.35)
+led, hilight = principled('HiLight', (0.10, 0.10, 0.10), 0, 0.4)
+hilight.inputs['Emission Color'].default_value = (1, 0.5, 0.07, 1)
 chrome, logo = principled('logo', (0.86, 0.85, 0.83), 1, 0.16)
 logo.inputs['Emission Color'].default_value = (1, 0.98, 0.94, 1)
-lens, _ = principled('lente', (0.002, 0.002, 0.004), 0, 0.02, 1)
 
 rig = bpy.data.objects.new('rig', None); sc.collection.objects.link(rig)
 body = bpy.data.objects.new('cuerpo', None); sc.collection.objects.link(body); body.parent = rig
-plate('marco', W, H, 1.16, -T/2, T/2, [titan], 0.17, body)
-plate('espalda', W - 0.3, H - 0.3, 1.02, -T/2 - 0.012, -T/2 + 0.1, [backm], 0.01, body)
-for y in (2.9, 1.2):
-    plate('boton', 0.09, 1.25, 0.04, -0.12, 0.12, [titan], 0.03, body).location = (-W/2 - 0.02, y, 0)
-plate('boton', 0.09, 2.0, 0.04, -0.12, 0.12, [titan], 0.03, body).location = (W/2 + 0.02, 2.2, 0)
-# módulo de cámaras
-plate('isla', 2.5, 4.4, 1.2, -T/2 - 0.16, -T/2, [backm], 0.05, body).location = (1.95, 4.75, 0)
-for y in (5.75, 3.75):
-    for r, z, mat in ((0.92, 0.26, titan), (0.78, 0.275, lens), (0.34, 0.28, black)):
-        plate('lente', r*2, r*2, r - 0.001, -T/2 - z, -T/2, [mat], 0.02, body).location = (1.95, y, 0)
+plate('marco', W, H, 1.2, -T/2, T/2, [frame], 0.1, body)
+plate('espalda', W - 0.2, H - 0.2, 1.1, -T/2 - 0.012, -T/2 + 0.1, [backm], 0.01, body)
+# encendido arriba y volumen debajo, los dos a la derecha
+for y, l in ((2.75, 1.0), (0.75, 2.05)):
+    plate('boton', 0.09, l, 0.04, -0.13, 0.13, [frame], 0.03, body).location = (W/2 + 0.025, y, 0)
+# canto inferior: USB-C, altavoz y micrófono
+for x, w, h in ((0, 0.9, 0.3), (1.75, 1.25, 0.13), (-1.75, 1.25, 0.13)):
+    o = plate('puerto', w, h, h/2 - 0.001, -0.01, 0.012, [hole], 0, body)
+    o.rotation_euler = (math.pi/2, 0, 0); o.location = (x, -H/2, 0)
+
+# barra de cámaras flotante: aro mate y cristal de borde a borde. Vista por detrás, +x queda a la izquierda.
+BW, BH, BZ = 6.06, 2.3, 0.34
+def disc(d, z0, z1, mat, x, y=0, bevel=0.0):
+    o = plate('disco', d, d, d/2 - 0.001, -T/2 - z1, -T/2 - z0, [mat], bevel, body); o.location = (x, BAR_Y + y, 0); return o
+o = plate('barra', BW, BH, BH/2 - 0.001, -T/2 - BZ, -T/2, [frame], 0.07, body); o.location = (0, BAR_Y, 0)
+o = plate('cristal barra', BW - 0.16, BH - 0.16, BH/2 - 0.081, -T/2 - BZ - 0.012, -T/2 - BZ + 0.05, [visor], 0.02, body); o.location = (0, BAR_Y, 0)
+for x, d in ((1.86, 1.36), (0.38, 1.36), (-1.02, 1.22)):
+    disc(d, BZ, BZ + 0.022, ring, x, 0, 0.008)
+    disc(d - 0.14, BZ, BZ + 0.026, lens, x)
+    disc(d * 0.42, BZ, BZ + 0.03, iris, x)
+    disc(d * 0.2, BZ, BZ + 0.033, hole, x)
+# flash con el anillo HiLight de ocho LED
+FX = -2.16
+disc(0.34, BZ, BZ + 0.022, flash, FX, 0, 0.005)
+for i in range(8):
+    a = math.radians(45 * i + 22.5)
+    disc(0.1, BZ, BZ + 0.02, led, FX + 0.34 * math.cos(a), 0.34 * math.sin(a))
 # logo Tree extruido
 polys = json.load(open(os.path.join(TEX, 'logo.json')))
 cu = bpy.data.curves.new('tree', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'; cu.extrude = 0.035; cu.bevel_depth = 0.012
 for pts in polys:
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1); sp.use_cyclic_u = True
-    for q, (x, y) in zip(sp.points, pts): q.co = ((x - 112.5) / 187 * 4.1, -(y - 126.5) / 187 * 4.1, 0, 1)
+    for q, (x, y) in zip(sp.points, pts): q.co = ((x - 112.5) / 187 * 3.6, -(y - 126.5) / 187 * 3.6, 0, 1)
 cu.materials.append(chrome)
 tree = bpy.data.objects.new('tree', cu); sc.collection.objects.link(tree); tree.parent = body
-tree.rotation_euler = (0, math.pi, 0); tree.location = (0, -1.2, -T/2 - 0.05)
+tree.rotation_euler = (0, math.pi, 0); tree.location = (0, -1.0, -T/2 - 0.05)
 
 m, mix, s0 = screen_mat('pantalla', ['busqueda', 'web', 'ia'], 0.42, 0.05)
 front = bpy.data.objects.new('frente', None); sc.collection.objects.link(front); front.parent = rig
-plate('cristal', W - 0.24, H - 0.24, 1.05, T/2 - 0.06, T/2 + 0.012, [edge, black], 0.02, front)
-plate('pantalla', SW, SH, 0.98, T/2 + 0.004, T/2 + 0.02, [black, m], 0, front)
+plate('cristal', W - 0.14, H - 0.14, 1.13, T/2 - 0.06, T/2 + 0.012, [black, black], 0.02, front)
+plate('pantalla', SW, SH, 0.94, T/2 + 0.004, T/2 + 0.02, [black, m], 0, front)
+# cámara frontal perforada en la pantalla
+for d, z, mat in ((0.4, 0.024, hole), (0.2, 0.027, iris)):
+    plate('frontal', d, d, d/2 - 0.001, T/2, T/2 + z, [mat], 0, front).location = (0, SH/2 - 0.5, 0)
 layers, strength = [front], [s0]
 for f in ('estructura', 'datos', 'ficha'):
     m, _, s = screen_mat(f, [f], 0.38, 0.09)
     o = bpy.data.objects.new(f, None); sc.collection.objects.link(o); o.parent = rig
-    plate(f + ' canto', SW, SH, 0.98, -0.09, 0.0, [edge], 0.025, o)
-    plate(f + ' cara', SW - 0.1, SH - 0.1, 0.93, -0.02, 0.006, [black, m], 0, o)
+    plate(f + ' canto', SW, SH, 0.94, -0.09, 0.0, [edge], 0.025, o)
+    plate(f + ' cara', SW - 0.1, SH - 0.1, 0.89, -0.02, 0.006, [black, m], 0, o)
     layers.append(o); strength.append(s)
 
 # ---------- luces ----------
@@ -221,6 +250,7 @@ def pose(f):
     t = ease(f, 156, 179)
     sweep.data.energy = 1500 * t
     logo.inputs['Emission Strength'].default_value = 0.85 * ease(f, 166, 179)
+    hilight.inputs['Emission Strength'].default_value = 1.6 * ease(f, 168, 177)
     sweep.location.x = rig.location.x - 16 + 11 * t
 
 

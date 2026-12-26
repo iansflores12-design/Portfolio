@@ -35,7 +35,7 @@ python3 tools/en.py
 
 ## Película 3D de SEO y GEO
 
-`tools/seo-geo/`: `pantallas.js` hace las pantallas, `render.py` renderiza los 180 cuadros con Blender (`pip install bpy`) y `empaquetar.sh` los pasa a WebP en `assets/seo-geo/`.
+`tools/seo-geo/`: `pantallas.js` hace las pantallas, `render.py` renderiza los 180 cuadros (un Google Pixel 11 Pro negro a escala) con Blender (`pip install bpy`) y `empaquetar.sh` los pasa a WebP en `assets/seo-geo/`.
 
 ## Imágenes de los casos
 

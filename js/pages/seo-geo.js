@@ -1,17 +1,16 @@
-// Película 3D: 180 cuadros prerenderizados en Blender (tools/seo-geo) que avanzan con el scroll.
+// Película 3D: 276 cuadros prerenderizados en Blender (tools/seo-geo) que avanzan con el scroll.
 import { initShell } from '../shell/shell.js';
 
 initShell();
 
-const TOTAL = 180;
-const KEEP = 26; // cuadros descodificados a la vez; los 180 en memoria pesarían cerca de 1 GB
+const TOTAL = 276;
+const KEEP = 26; // cuadros descodificados a la vez; todos en memoria pesarían más de 1 GB
 const film = document.querySelector('.film');
 const pin = film.querySelector('.film-pin');
 const canvas = film.querySelector('.film-canvas');
 const ctx = canvas.getContext('2d', { alpha: false });
 const header = document.querySelector('.topbar');
 const beats = [...film.querySelectorAll('[data-beat]')].map((el) => ({ el, range: el.dataset.beat.split(',').map(Number) }));
-const layers = [...film.querySelectorAll('[data-layer]')];
 const wide = matchMedia('(min-aspect-ratio: 7/5)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -95,8 +94,6 @@ function text(frame) {
     el.style.visibility = shown > 0 ? 'visible' : 'hidden';
     el.style.pointerEvents = shown > 0.6 ? 'auto' : 'none';
   }
-  const active = layers.findLast((l) => frame >= Number(l.dataset.layer)) ?? layers[0];
-  for (const l of layers) l.classList.toggle('now', l === active);
 }
 
 function tick() {

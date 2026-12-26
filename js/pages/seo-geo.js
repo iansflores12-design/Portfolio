@@ -12,7 +12,7 @@ const ctx = canvas.getContext('2d', { alpha: false });
 const header = document.querySelector('.topbar');
 const beats = [...film.querySelectorAll('[data-beat]')].map((el) => ({ el, range: el.dataset.beat.split(',').map(Number) }));
 const layers = [...film.querySelectorAll('[data-layer]')];
-const wide = matchMedia('(min-aspect-ratio: 23/20)');
+const wide = matchMedia('(min-aspect-ratio: 7/5)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 let run = 0; // cambia al girar la pantalla: lo que llegue de la tanda anterior se descarta

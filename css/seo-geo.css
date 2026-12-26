@@ -25,7 +25,7 @@ body[data-sub='seo-geo'] .film .btn:active { transform: scale(0.97); }
 }
 
 /* Modo película */
-.film.on { height: 820svh; }
+.film.on { height: 820svh; --x: max(1.5rem, calc(50vw - 640px)); }
 .film.on .film-pin {
   position: sticky; top: var(--bar, 3.5rem); display: block; width: 100%; height: calc(100svh - var(--bar, 3.5rem));
   padding: 0; overflow: hidden; contain: paint;
@@ -35,28 +35,29 @@ body[data-sub='seo-geo'] .film .btn:active { transform: scale(0.97); }
 @media (min-aspect-ratio: 17/9) { .film.on .film-canvas { object-fit: contain; object-position: center; } }
 .film.on .film-shade { display: block; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #000 18%, transparent 48%); }
 .film.on .beat {
-  position: absolute; inset: 0 auto 0 max(1.5rem, calc(50vw - 640px)); width: min(41vw, 35rem);
+  position: absolute; inset: 0 auto 0 var(--x); width: min(41vw, 35rem);
   display: flex; flex-direction: column; justify-content: center;
   opacity: 0; visibility: hidden; transform: translateY(28px);
   transition: opacity 260ms ease, transform 460ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 260ms;
 }
 .film.on .beat.past { transform: translateY(-28px); }
 .film.on .beat.now { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.film.on .film-note { position: absolute; left: max(1.5rem, calc(50vw - 640px)); bottom: 1.25rem; }
+.film.on .film-note { position: absolute; left: var(--x); bottom: 1.25rem; }
 
-/* Capas: la activa abre su texto */
-.film.on .beat-layers h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); }
+/* Capas: la primera empieza a 1.1 veces el alto desde la derecha; el texto termina antes */
+.film.on .beat-layers { width: min(26rem, calc(100vw - 110svh + 2.5rem - var(--x))); }
+.film.on .beat-layers h2 { font-size: clamp(1.75rem, 3.2vw, 3.25rem); }
 .film.on .beat li { position: relative; padding-left: 1.25rem; color: #85857f; transition: color 260ms ease; }
 .film.on .beat li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #f5f5f5; transform: scaleY(0); transform-origin: top; transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1); }
 .film.on .beat li.now { color: #f5f5f5; }
 .film.on .beat li.now::before { transform: none; }
-.film.on .beat li p { opacity: 0.55; transition: opacity 260ms ease; }
+.film.on .beat li p { opacity: 0.85; transition: opacity 260ms ease; }
 .film.on .beat li.now p { opacity: 1; }
 
-@media not all and (min-aspect-ratio: 23/20) {
+@media not all and (min-aspect-ratio: 7/5) {
   .film.on .film-canvas { object-fit: contain; object-position: center bottom; }
   .film.on .film-shade { background: linear-gradient(180deg, #000 20%, transparent 42%); }
-  .film.on .beat { inset: 0 1.25rem auto; width: auto; padding-top: clamp(1.25rem, 4svh, 3rem); justify-content: flex-start; }
+  .film.on .beat, .film.on .beat-layers { inset: 0 1.25rem auto; width: auto; padding-top: clamp(1.25rem, 4svh, 3rem); justify-content: flex-start; }
   .film.on .beat h1, .film.on .beat h2 { font-size: clamp(2rem, 9.4vw, 4rem); }
   .film.on .beat > p { margin-top: 0.75rem; max-width: 36ch; }
   .film.on .beat-layers h2 { font-size: clamp(1.625rem, 7vw, 3rem); }
@@ -67,7 +68,7 @@ body[data-sub='seo-geo'] .film .btn:active { transform: scale(0.97); }
   .film.on .beat li.now { opacity: 1; }
   .film.on .film-note { left: 1.25rem; right: 1.25rem; bottom: 0.5rem; font-size: 0.75rem; text-align: center; }
 }
-@media (max-height: 640px) and (min-aspect-ratio: 23/20) {
+@media (max-height: 640px) and (min-aspect-ratio: 7/5) {
   .film.on .beat h1, .film.on .beat h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
   .film.on .beat-layers h2 { font-size: 1.75rem; }
   .film.on .beat ol { gap: 0.5rem; margin-top: 1rem; }
